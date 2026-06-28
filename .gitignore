@@ -1,6 +1,9 @@
 .env
-__pycache__/
 venv/
-node_modules/
+__pycache__/
+*.pyc
 data/
 *.tar.gz
+logs_dump.txt
+vps_logs.txt
+vps_safe_out.txt
