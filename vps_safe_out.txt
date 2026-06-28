@@ -1,0 +1,219 @@
+PM2 STATUS:
+┌────┬────────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name               │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼────────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 0  │ arena_runner       │ default     │ N/A     │ fork    │ 250732   │ 48s    │ 0    │ online    │ 0%       │ 574.1mb  │ root     │ disabled │
+│ 1  │ telegram_bridge    │ default     │ N/A     │ fork    │ 250741   │ 48s    │ 0    │ online    │ 0%       │ 36.9mb   │ root     │ disabled │
+│ 2  │ web_dashboard      │ default     │ N/A     │ fork    │ 250749   │ 48s    │ 0    │ online    │ 0%       │ 33.8mb   │ root     │ disabled │
+└────┴────────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+
+ARENA RUNNER LOGS:
+[TAILING] Tailing last 30 lines for [arena_runner] process (change the value with --lines option)
+/root/.pm2/logs/arena-runner-error.log last 30 lines:
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_price' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_alcor_pools' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_pump_tokens' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_stock_ohlcv' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_ohlcv' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | <sys>:0: RuntimeWarning: coroutine 'DataManager.fetch_crypto_news' was never awaited
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | <sys>:0: RuntimeWarning: coroutine 'DataManager.fetch_screener_assets' was never awaited
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+
+/root/.pm2/logs/arena-runner-out.log last 30 lines:
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager] Exchange client 'binance' initialized.
+0|arena_ru | [2026-06-10 19:38:08] [INFO] Restoring individual bot states from trade history...
+0|arena_ru | [2026-06-10 19:38:08] [INFO]   Restored Aegis-Crypto holding SOL/USDT | Position: 0.4456 units | USD Balance: $71.42
+0|arena_ru | [2026-06-10 19:38:08] [INFO]   Restored Aegis-Stock holding GLD | Position: 0.1172 units | USD Balance: $69.36
+0|arena_ru | [2026-06-10 19:38:08] [INFO]   Restored Phoenix-Stock holding AAPL | Position: 0.3231 units | USD Balance: $5.00
+0|arena_ru | [2026-06-10 19:38:08] [INFO]   Restored Aegis-Meme cash-only | USD Balance: $79.73
+0|arena_ru | [2026-06-10 19:38:08] [INFO]   Restored Vanguard-Meme holding Mayhem | Position: 5154798.3406 units | USD Balance: $17.71
+0|arena_ru | [2026-06-10 19:38:08] [INFO]   Restored Phoenix-Meme holding Tori | Position: 263957773.0882 units | USD Balance: $20.00
+0|arena_ru | [2026-06-10 19:38:08] [INFO] 🚀 Starting 12-Bot Multi-Arena Engine...
+0|arena_ru | [2026-06-10 19:38:08] [INFO] Mode: Dry-Run (Paper)
+0|arena_ru | [2026-06-10 19:38:08] [INFO] Starting capital: $100.00 per bot ($1200.00 total across 12 bots)
+0|arena_ru | [Aegis-Crypto] Grid established. Ref: $63.78 | Spacing: 0.20%
+0|arena_ru |   Level 1 - Buy: $63.65 | Sell: $63.90
+0|arena_ru |   Level 2 - Buy: $63.52 | Sell: $64.03
+0|arena_ru |   Level 3 - Buy: $63.39 | Sell: $64.16
+0|arena_ru |   Level 4 - Buy: $63.26 | Sell: $64.29
+0|arena_ru |   Level 5 - Buy: $63.14 | Sell: $64.41
+0|arena_ru | [Aegis-Stock] Grid established. Ref: $374.85 | Spacing: 0.20%
+0|arena_ru |   Level 1 - Buy: $374.10 | Sell: $375.60
+0|arena_ru |   Level 2 - Buy: $373.35 | Sell: $376.35
+0|arena_ru |   Level 3 - Buy: $372.60 | Sell: $377.10
+0|arena_ru |   Level 4 - Buy: $371.85 | Sell: $377.85
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+
+
+
+TELEGRAM BRIDGE LOGS:
+[TAILING] Tailing last 30 lines for [telegram_bridge] process (change the value with --lines option)
+/root/.pm2/logs/telegram-bridge-error.log last 30 lines:
+1|telegram |     )
+1|telegram |   File "/root/crypto-trading-arena/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+1|telegram |     response = self._make_request(
+1|telegram |         conn,
+1|telegram |     ...<10 lines>...
+1|telegram |         **response_kw,
+1|telegram |     )
+1|telegram |   File "/root/crypto-trading-arena/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 534, in _make_request
+1|telegram |     response = conn.getresponse()
+1|telegram |   File "/root/crypto-trading-arena/venv/lib/python3.14/site-packages/urllib3/connection.py", line 571, in getresponse
+1|telegram |     httplib_response = super().getresponse()
+1|telegram |   File "/usr/lib/python3.14/http/client.py", line 1450, in getresponse
+1|telegram |     response.begin()
+1|telegram |     ~~~~~~~~~~~~~~^^
+1|telegram |   File "/usr/lib/python3.14/http/client.py", line 336, in begin
+1|telegram |     version, status, reason = self._read_status()
+1|telegram |                               ~~~~~~~~~~~~~~~~~^^
+1|telegram |   File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+1|telegram |     line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+1|telegram |                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+1|telegram |   File "/usr/lib/python3.14/socket.py", line 725, in readinto
+1|telegram |     return self._sock.recv_into(b)
+1|telegram |            ~~~~~~~~~~~~~~~~~~~~^^^
+1|telegram |   File "/usr/lib/python3.14/ssl.py", line 1304, in recv_into
+1|telegram |     return self.read(nbytes, buffer)
+1|telegram |            ~~~~~~~~~^^^^^^^^^^^^^^^^
+1|telegram |   File "/usr/lib/python3.14/ssl.py", line 1138, in read
+1|telegram |     return self._sslobj.read(len, buffer)
+1|telegram |            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+1|telegram | KeyboardInterrupt
+
+/root/.pm2/logs/telegram-bridge-out.log last 30 lines:
+1|telegram | [TelegramBridge] Initialized. Allowed IDs: ['1639221376']
+1|telegram | [TelegramBridge] Autonomous Social Loop started...[TelegramBridge] Long-polling loop started...
+1|telegram | 
+1|telegram | [TelegramBridge] Initialized. Allowed IDs: ['1639221376']
+1|telegram | [TelegramBridge] Autonomous Social Loop started...
+1|telegram | [TelegramBridge] Long-polling loop started...
+1|telegram | [TelegramBridge] Initialized. Allowed IDs: ['1639221376']
+1|telegram | [TelegramBridge] Autonomous Social Loop started...[TelegramBridge] Long-polling loop started...
+1|telegram | 
+1|telegram | [TelegramBridge] Initialized. Allowed IDs: ['1639221376']
+1|telegram | [TelegramBridge] Autonomous Social Loop started...
+1|telegram | [TelegramBridge] Long-polling loop started...
+1|telegram | [TelegramBridge] Initialized. Allowed IDs: ['1639221376']
+1|telegram | [TelegramBridge] Autonomous Social Loop started...
+1|telegram | [TelegramBridge] Long-polling loop started...
+1|telegram | [TelegramBridge - Loop Warning] Exception occurred: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=40)
+1|telegram | [TelegramBridge] Initialized. Allowed IDs: ['1639221376']
+1|telegram | [TelegramBridge] Autonomous Social Loop started...
+1|telegram | [TelegramBridge] Long-polling loop started...
+1|telegram | [TelegramBridge - Loop Warning] Exception occurred: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=40)
+1|telegram | [TelegramBridge] Initialized. Allowed IDs: ['1639221376']
+1|telegram | [TelegramBridge] Autonomous Social Loop started...
+1|telegram | [TelegramBridge] Long-polling loop started...
+1|telegram | [TelegramBridge] Initialized. Allowed IDs: ['1639221376']
+1|telegram | [TelegramBridge] Autonomous Social Loop started...
+1|telegram | [TelegramBridge] Long-polling loop started...
+1|telegram | [TelegramBridge] Received message: /status in thread: None
+1|telegram | [TelegramBridge] Initialized. Allowed IDs: ['1639221376']
+1|telegram | [TelegramBridge] Autonomous Social Loop started...
+1|telegram | [TelegramBridge] Long-polling loop started...
+
+
+
+WEB DASHBOARD LOGS:
+[TAILING] Tailing last 30 lines for [web_dashboard] process (change the value with --lines option)
+/root/.pm2/logs/web-dashboard-out.log last 30 lines:
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+2|web_dash | [ArenaDashboard] Serving at http://0.0.0.0:80
+2|web_dash | [ArenaDashboard] Chat API ready at http://0.0.0.0:80/chat
+2|web_dash | [ArenaDashboard] Login required. Username: admin
+
+/root/.pm2/logs/web-dashboard-error.log last 30 lines:
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:27:52] "GET /login.html HTTP/1.1" 304 -
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:27:56] "POST /login HTTP/1.1" 200 -
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:27:57] "GET /dashboard.html HTTP/1.1" 200 -
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:28:06] "GET /dashboard.html HTTP/1.1" 200 -
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:28:07] code 404, message File not found
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:28:07] "GET /favicon.ico HTTP/1.1" 404 -
+2|web_dash | Traceback (most recent call last):
+2|web_dash |   File "/root/crypto-trading-arena/web_server.py", line 316, in <module>
+2|web_dash |     server.serve_forever()
+2|web_dash |     ~~~~~~~~~~~~~~~~~~~~^^
+2|web_dash |   File "/usr/lib/python3.14/socketserver.py", line 235, in serve_forever
+2|web_dash |     ready = selector.select(poll_interval)
+2|web_dash |   File "/usr/lib/python3.14/selectors.py", line 398, in select
+2|web_dash |     fd_event_list = self._selector.poll(timeout)
+2|web_dash | KeyboardInterrupt
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:33:49] "GET /dashboard.html HTTP/1.1" 302 -
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:33:49] "GET /login.html HTTP/1.1" 304 -
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:33:54] "POST /login HTTP/1.1" 200 -
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:33:55] "GET /dashboard.html HTTP/1.1" 200 -
+2|web_dash | 46.11.196.246 - - [10/Jun/2026 19:34:08] "GET /dashboard.html HTTP/1.1" 200 -
+2|web_dash | Traceback (most recent call last):
+2|web_dash |   File "/root/crypto-trading-arena/web_server.py", line 316, in <module>
+2|web_dash |     server.serve_forever()
+2|web_dash |     ~~~~~~~~~~~~~~~~~~~~^^
+2|web_dash |   File "/usr/lib/python3.14/socketserver.py", line 235, in serve_forever
+2|web_dash |     ready = selector.select(poll_interval)
+2|web_dash |   File "/usr/lib/python3.14/selectors.py", line 398, in select
+2|web_dash |     fd_event_list = self._selector.poll(timeout)
+2|web_dash | KeyboardInterrupt
+2|web_dash | 45.198.224.5 - - [10/Jun/2026 19:38:35] "GET / HTTP/1.1" 302 -
+
+
+
+LOCALHOST CURL TEST:
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Wed, 10 Jun 2026 19:38:57 GMT
+Content-type: application/json
+Content-Length: 361822
+
+FIREWALL RULES:
+Chain INPUT (policy ACCEPT)
+num  target     prot opt source               destination         
+
+PORT 80 LISTENERS:
+LISTEN 0      5            0.0.0.0:80         0.0.0.0:*    users:(("python",pid=250749,fd=4))                       
+
+DASHBOARD DATA FILE:
+-rw-r--r-- 1 root root 361822 Jun 10 19:36 /root/crypto-trading-arena/data/dashboard_data.json
+

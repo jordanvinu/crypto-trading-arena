@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Trading Arena — Sign In</title>
+    <meta name="description" content="Sign in to the Antigravity Trading Arena. Access real-time crypto trading, portfolio tracking, and advanced analytics.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        .bg-animated {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1040 25%, #0d0d2b 50%, #1a0a30 75%, #0a0a1a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: orbFloat 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+            top: -100px; left: -100px;
+            animation-duration: 18s;
+        }
+        .orb-2 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+            bottom: -80px; right: -80px;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        .orb-3 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+            top: 40%; left: 60%;
+            animation-duration: 25s;
+            animation-delay: -10s;
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25%      { transform: translate(30px, -40px) scale(1.05); }
+            50%      { transform: translate(-20px, 20px) scale(0.95); }
+            75%      { transform: translate(15px, 35px) scale(1.02); }
+        }
+
+        /* Grid pattern overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(15, 15, 35, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            box-shadow:
+                0 0 40px rgba(99, 102, 241, 0.08),
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Input styling */
+        .input-field {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: rgba(99, 102, 241, 0.6);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+        .input-field::placeholder {
+            color: rgba(148, 163, 184, 0.5);
+        }
+
+        /* Gradient button */
+        .btn-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 40%, #a855f7 70%, #ec4899 100%);
+            background-size: 200% 200%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #818cf8 0%, #a78bfa 40%, #c084fc 70%, #f472b6 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .btn-gradient:hover::before {
+            opacity: 1;
+        }
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35), 0 0 60px rgba(168, 85, 247, 0.15);
+        }
+        .btn-gradient:active {
+            transform: translateY(0);
+        }
+        .btn-gradient span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Logo glow */
+        .logo-glow {
+            text-shadow: 0 0 30px rgba(99, 102, 241, 0.4), 0 0 60px rgba(168, 85, 247, 0.2);
+        }
+
+        /* Divider */
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(99, 102, 241, 0.3) 50%, transparent 100%);
+        }
+
+        /* Fade-in animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .fade-in-up-delay-1 { animation-delay: 0.1s; }
+        .fade-in-up-delay-2 { animation-delay: 0.2s; }
+        .fade-in-up-delay-3 { animation-delay: 0.3s; }
+        .fade-in-up-delay-4 { animation-delay: 0.4s; }
+        .fade-in-up-delay-5 { animation-delay: 0.5s; }
+        .fade-in-up-delay-6 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Shimmer on logo icon */
+        .logo-icon {
+            position: relative;
+            overflow: hidden;
+        }
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255,255,255,0.08) 50%,
+                transparent 70%
+            );
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%) rotate(45deg); }
+            50%      { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* Pulse ring on logo */
+        .pulse-ring {
+            animation: pulseRing 3s ease-out infinite;
+        }
+        @keyframes pulseRing {
+            0%   { transform: scale(1); opacity: 0.4; }
+            50%  { transform: scale(1.1); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Error shake */
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90%  { transform: translateX(-1px); }
+            20%, 80%  { transform: translateX(2px); }
+            30%, 50%, 70% { transform: translateX(-4px); }
+            40%, 60%  { transform: translateX(4px); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 3px; }
+    </style>
+</head>
+<body class="font-jakarta antialiased">
+    <!-- Animated Background -->
+    <div class="bg-animated"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 min-h-screen flex items-center justify-center px-4 py-8">
+        <div class="w-full max-w-md">
+
+            <!-- Login Card -->
+            <div class="glass-card rounded-2xl p-8 sm:p-10">
+
+                <!-- Logo Section -->
+                <div class="flex flex-col items-center mb-8 fade-in-up">
+                    <div class="relative mb-5">
+                        <!-- Pulse ring -->
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-pink-500/20 pulse-ring"></div>
+                        <!-- Icon container -->
+                        <div class="logo-icon relative w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
+                            <i class="fas fa-rocket text-white text-2xl transform -rotate-45"></i>
+                        </div>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-white logo-glow tracking-tight">
+                        Antigravity
+                    </h1>
+                    <p class="text-sm font-medium text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 tracking-widest uppercase mt-1">
+                        Trading Arena
+                    </p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="error-msg" class="hidden mb-5 fade-in-up fade-in-up-delay-1">
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+                        <i class="fas fa-exclamation-circle flex-shrink-0"></i>
+                        <span id="error-text">Login failed. Please try again.</span>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-5" autocomplete="on">
+                    <!-- Username -->
+                    <div class="fade-in-up fade-in-up-delay-1">
+                        <label for="username" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                            Username
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-user text-slate-500 text-sm"></i>
+                            </div>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                autocomplete="username"
+                                placeholder="Enter your username"
+                                class="input-field w-full pl-11 pr-4 py-3.5 rounded-xl text-sm font-medium"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="fade-in-up fade-in-up-delay-2">
+                        <label for="password" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                            Password
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-lock text-slate-500 text-sm"></i>
+                            </div>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                autocomplete="current-password"
+                                placeholder="Enter your password"
+                                class="input-field w-full pl-11 pr-12 py-3.5 rounded-xl text-sm font-medium"
+                            >
+                            <button
+                                type="button"
+                                id="toggle-password"
+                                class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 hover:text-indigo-400 transition-colors duration-200"
+                                aria-label="Toggle password visibility"
+                            >
+                                <i class="fas fa-eye text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="flex items-center gap-4 fade-in-up fade-in-up-delay-3">
+                        <div class="divider-line flex-1"></div>
+                        <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">or</span>
+                        <div class="divider-line flex-1"></div>
+                    </div>
+
+                    <!-- Invite Code -->
+                    <div class="fade-in-up fade-in-up-delay-4">
+                        <label for="invite_code" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                            Invite Code
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-ticket text-slate-500 text-sm"></i>
+                            </div>
+                            <input
+                                type="text"
+                                id="invite_code"
+                                name="invite_code"
+                                autocomplete="off"
+                                placeholder="XXXX-XXXX-XXXX"
+                                class="input-field w-full pl-11 pr-4 py-3.5 rounded-xl text-sm font-medium tracking-wider"
+                            >
+                        </div>
+                        <p class="mt-2 text-xs text-slate-500 flex items-center gap-1.5">
+                            <i class="fas fa-info-circle text-indigo-400/60"></i>
+                            Have an invite code? Enter it to get access.
+                        </p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="fade-in-up fade-in-up-delay-5 pt-2">
+                        <button
+                            type="submit"
+                            id="submit-btn"
+                            class="btn-gradient w-full py-3.5 rounded-xl text-white font-semibold text-sm tracking-wide shadow-lg"
+                        >
+                            <span class="flex items-center justify-center gap-2">
+                                <span id="btn-text">Sign In</span>
+                                <i id="btn-arrow" class="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                                <span id="btn-spinner" class="spinner hidden"></span>
+                            </span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Footer -->
+                <div class="mt-8 text-center fade-in-up fade-in-up-delay-6">
+                    <p class="text-xs text-slate-500">
+                        Secured with end-to-end encryption
+                        <i class="fas fa-shield-halved text-indigo-400/50 ml-1"></i>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom text -->
+            <p class="text-center text-xs text-slate-600 mt-6 fade-in-up fade-in-up-delay-6">
+                &copy; 2026 Antigravity Trading Arena. All rights reserved.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // Toggle password visibility
+        const toggleBtn = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            toggleBtn.querySelector('i').classList.toggle('fa-eye');
+            toggleBtn.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+
+        // Handle login
+        async function handleLogin(e) {
+            e.preventDefault();
+
+            const errorMsg = document.getElementById('error-msg');
+            const errorText = document.getElementById('error-text');
+            const submitBtn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnArrow = document.getElementById('btn-arrow');
+            const btnSpinner = document.getElementById('btn-spinner');
+
+            // Hide previous error
+            errorMsg.classList.add('hidden');
+            errorMsg.classList.remove('shake');
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const inviteCode = document.getElementById('invite_code').value;
+
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.textContent = 'Signing in...';
+            btnArrow.classList.add('hidden');
+            btnSpinner.classList.remove('hidden');
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, invite_code: inviteCode })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.session) {
+                    document.cookie = `session=${data.session}; path=/; max-age=86400; SameSite=Strict`;
+
+                    // Success animation
+                    btnText.textContent = 'Welcome!';
+                    btnSpinner.classList.add('hidden');
+                    btnArrow.classList.remove('hidden');
+                    btnArrow.classList.remove('fa-arrow-right');
+                    btnArrow.classList.add('fa-check');
+
+                    setTimeout(() => {
+                        window.location.href = '/dashboard.html';
+                    }, 500);
+                } else {
+                    // Show error
+                    errorText.textContent = data.error || 'Login failed. Please check your credentials.';
+                    errorMsg.classList.remove('hidden');
+
+                    // Trigger shake animation
+                    void errorMsg.offsetWidth; // force reflow
+                    errorMsg.classList.add('shake');
+
+                    // Reset button
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Sign In';
+                    btnArrow.classList.remove('hidden');
+                    btnSpinner.classList.add('hidden');
+                }
+            } catch (err) {
+                // Network error
+                errorText.textContent = 'Network error. Please check your connection.';
+                errorMsg.classList.remove('hidden');
+                void errorMsg.offsetWidth;
+                errorMsg.classList.add('shake');
+
+                submitBtn.disabled = false;
+                btnText.textContent = 'Sign In';
+                btnArrow.classList.remove('hidden');
+                btnSpinner.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('login-form').addEventListener('submit', handleLogin);
+
+        // Add input focus ring effect
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('ring-glow');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('ring-glow');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity - Bot Detail Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- TradingView Lightweight Charts standalone script -->
+    <script type="text/javascript" src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #0b0f19 0%, #05070a 100%);
+        }
+        .glass {
+            background: rgba(13, 18, 30, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen flex flex-col antialiased custom-scroll">
+
+    <!-- Header -->
+    <header class="border-b border-gray-800/80 bg-gray-950/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="dashboard.html" class="h-9 w-9 rounded-lg bg-gray-900 border border-gray-800 flex items-center justify-center text-indigo-400 hover:text-white hover:border-indigo-500 transition-colors">
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </a>
+                <div>
+                    <h1 class="text-lg font-extrabold text-white" id="console-title">Bot Detail Console</h1>
+                    <p class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Antigravity Quantitative Node</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md" id="bot-risk-badge">Loading...</span>
+                <div id="last-update" class="text-xs text-gray-400 font-medium">Updated: --:--:--</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
+
+        <!-- Top Statistics Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            
+            <div class="glass p-5 rounded-2xl">
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Equity Value</span>
+                <div class="text-2xl font-extrabold text-white mt-1.5" id="metric-equity">$0.00</div>
+                <div class="text-[10px] font-extrabold text-emerald-400 mt-1" id="metric-return">+0.00%</div>
+            </div>
+
+            <div class="glass p-5 rounded-2xl">
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Starting Balance</span>
+                <div class="text-2xl font-extrabold text-white mt-1.5">$100.00</div>
+                <div class="text-[10px] text-gray-500 mt-1 font-semibold">Allocated portfolio cap</div>
+            </div>
+
+            <div class="glass p-5 rounded-2xl">
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Win Rate (ROI)</span>
+                <div class="text-2xl font-extrabold text-white mt-1.5" id="metric-win-rate">0.0%</div>
+                <div class="text-[10px] text-gray-500 mt-1 font-semibold" id="metric-trades-count">0 trades executed</div>
+            </div>
+
+            <div class="glass p-5 rounded-2xl">
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Asset Balance</span>
+                <div class="text-xl font-extrabold text-indigo-400 mt-2 truncate" id="metric-asset-balance">0.00 units</div>
+                <div class="text-[10px] text-gray-500 mt-1 font-semibold" id="metric-cash-balance">Cash: $0.00</div>
+            </div>
+
+        </div>
+
+        <!-- Strategy Details & Thinking Console -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Strategy Configuration Card -->
+            <div class="glass p-5 rounded-2xl lg:col-span-1 flex flex-col justify-between space-y-4">
+                <div>
+                    <h2 class="text-sm font-extrabold text-gray-300 uppercase tracking-wider border-b border-gray-800 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-gears text-indigo-500"></i> Bot Specification
+                    </h2>
+                    <div class="mt-4 space-y-3 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Bot Name:</span>
+                            <span class="font-bold text-white" id="spec-name">--</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Trading Symbol:</span>
+                            <span class="font-bold text-indigo-400 font-mono" id="spec-symbol">--</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Risk Profile:</span>
+                            <span class="font-bold text-gray-200" id="spec-risk">--</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Arena Category:</span>
+                            <span class="font-bold text-gray-200" id="spec-arena">--</span>
+                        </div>
+                        <div class="flex justify-between hidden" id="spec-mint-row">
+                            <span class="text-gray-400">Token Mint:</span>
+                            <span class="font-bold text-indigo-400 font-mono" id="spec-mint">--</span>
+                        </div>
+                        <div class="flex flex-col hidden space-y-1" id="spec-progress-row">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Bonding Progress:</span>
+                                <span class="font-bold text-indigo-300" id="spec-progress-text">--</span>
+                            </div>
+                            <div class="w-full bg-gray-900 rounded-full h-1.5 overflow-hidden">
+                                <div id="spec-progress-bar" class="bg-indigo-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col hidden space-y-1.5 mt-2" id="spec-arb-row">
+                            <span class="text-gray-400">Live Verification Links:</span>
+                            <div class="grid grid-cols-2 gap-2 text-[10px] font-medium border border-gray-800 p-2 rounded bg-black/20">
+                                <a href="https://wax.alcor.exchange/swap?output=USDT-ether.eos&input=WAX-eosio.token" target="_blank" class="text-indigo-400 hover:text-white hover:underline flex items-center gap-0.5">Alcor WAXP/USDT <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i></a>
+                                <a href="https://www.binance.com/en/trade/WAXP_USDT" target="_blank" class="text-indigo-400 hover:text-white hover:underline flex items-center gap-0.5">Binance WAXP/USDT <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i></a>
+                                <a href="https://wax.alcor.exchange/swap?output=BRWL-token.brwl&input=WAX-eosio.token" target="_blank" class="text-indigo-400 hover:text-white hover:underline flex items-center gap-0.5">Alcor WAXP/BRWL <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i></a>
+                                <a href="https://wax.alcor.exchange/swap?output=USDF-usdf.alcor&input=WAX-eosio.token" target="_blank" class="text-indigo-400 hover:text-white hover:underline flex items-center gap-0.5">Alcor WAXP/USDF <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-800/60 pt-3">
+                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Strategy Concept</span>
+                    <p class="text-[11px] text-gray-400 mt-1.5 leading-relaxed font-medium" id="spec-description">
+                        Loading strategy profile...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bot Live Thinking Terminal & Memory -->
+            <div class="glass p-5 rounded-2xl lg:col-span-2 flex flex-col h-full space-y-4">
+                
+                <!-- Thinking -->
+                <div class="flex flex-col flex-1">
+                    <div class="border-b border-gray-800 pb-2">
+                        <h2 class="text-sm font-extrabold text-gray-300 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-brain text-pink-500 animate-pulse"></i> Strategy Engine Thinking Node
+                        </h2>
+                    </div>
+                    <div class="flex-1 my-4 bg-black/50 p-4 rounded-xl border border-gray-800/80 font-mono text-xs text-indigo-300 flex items-center min-h-[100px] leading-relaxed select-all" id="thinking-box">
+                        Initializing calculations...
+                    </div>
+                </div>
+
+                <!-- Memory / Lessons Learned -->
+                <div class="flex flex-col flex-1" id="memory-section" style="display: none;">
+                    <div class="border-b border-gray-800 pb-2">
+                        <h2 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-emerald-500"></i> Bot Learning & Memory
+                        </h2>
+                    </div>
+                    <div class="flex-1 my-4 bg-black/50 p-4 rounded-xl border border-gray-800/80 font-mono text-xs text-emerald-200/80 overflow-y-auto max-h-[150px] custom-scroll" id="memory-box">
+                        Loading learning progress...
+                    </div>
+                </div>
+
+                <div class="text-[9px] text-gray-500 font-bold uppercase tracking-widest text-right mt-auto">
+                    Feed state: Active
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Candlestick Chart -->
+        <div class="glass p-5 rounded-2xl flex flex-col">
+            <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-chart-candlestick text-indigo-500"></i>
+                    <h2 class="text-base font-bold" id="chart-title">Market Feed</h2>
+                </div>
+                <div class="flex flex-wrap gap-4 text-[10px] font-bold text-gray-400">
+                    <div class="flex items-center gap-1">
+                        <span class="h-0.5 w-3 bg-[#ff9800]"></span> EMA 9
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="h-0.5 w-3 bg-[#e91e63]"></span> EMA 21
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="h-0.5 w-3 border-t border-dashed border-indigo-400"></span> Bollinger Bands
+                    </div>
+                </div>
+            </div>
+            
+            <div id="chart-container" class="h-[380px] w-full bg-[#07090e]/80 rounded-xl overflow-hidden border border-gray-900"></div>
+        </div>
+
+        <!-- Filtered Trade Logs -->
+        <div class="glass p-5 rounded-2xl">
+            <h2 class="text-base font-extrabold mb-4 flex items-center gap-2 border-b border-gray-800 pb-2">
+                <i class="fa-solid fa-list-check text-indigo-500"></i> Executed Order Ledger
+            </h2>
+            <div class="overflow-x-auto custom-scroll max-h-[350px]">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-gray-800 text-gray-400 font-bold uppercase tracking-wider">
+                            <th class="pb-3 pl-2">Timestamp</th>
+                            <th class="pb-3">Action Side</th>
+                            <th class="pb-3">Asset / Symbol</th>
+                            <th class="pb-3 text-right">Order Size</th>
+                            <th class="pb-3 text-right">Price Executed</th>
+                            <th class="pb-3 text-right">Fee Paid</th>
+                            <th class="pb-3 text-right pr-2">Total value / PNL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trades-tbody" class="divide-y divide-gray-800/40">
+                        <tr>
+                            <td colspan="6" class="py-8 text-center text-gray-500 font-medium">No execution trades recorded for this bot.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800/80 bg-gray-950/60 py-4 text-center text-xs text-gray-500 mt-auto">
+        Powered by Antigravity Quantitative Terminal • Safe Sandbox Execution
+    </footer>
+
+    <script>
+        // Parse target bot from url params
+        const urlParams = new URLSearchParams(window.location.search);
+        const botName = urlParams.get('bot') || '';
+
+        let chart = null;
+        let candleSeries = null;
+        let ema9Series = null;
+        let ema21Series = null;
+        let bbUpperSeries = null;
+        let bbLowerSeries = null;
+        let lastTimestamp = 0;
+
+        function initChart() {
+            const chartContainer = document.getElementById('chart-container');
+            chart = LightweightCharts.createChart(chartContainer, {
+                layout: {
+                    background: { type: 'solid', color: 'transparent' },
+                    textColor: '#9ca3af',
+                    fontSize: 10,
+                },
+                grid: {
+                    vertLines: { color: 'rgba(31, 41, 55, 0.4)' },
+                    horzLines: { color: 'rgba(31, 41, 55, 0.4)' },
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                timeScale: {
+                    timeVisible: true,
+                    secondsVisible: false,
+                    borderVisible: false,
+                },
+                rightPriceScale: {
+                    borderVisible: false,
+                }
+            });
+            
+            candleSeries = chart.addCandlestickSeries({
+                upColor: '#10b981',
+                downColor: '#ef4444',
+                borderUpColor: '#10b981',
+                borderDownColor: '#ef4444',
+                wickUpColor: '#10b981',
+                wickDownColor: '#ef4444',
+            });
+
+            ema9Series = chart.addLineSeries({ color: '#ff9800', lineWidth: 1.2, title: 'EMA 9' });
+            ema21Series = chart.addLineSeries({ color: '#e91e63', lineWidth: 1.2, title: 'EMA 21' });
+            bbUpperSeries = chart.addLineSeries({ color: 'rgba(129, 140, 248, 0.35)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, title: 'BB Upper' });
+            bbLowerSeries = chart.addLineSeries({ color: 'rgba(129, 140, 248, 0.35)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, title: 'BB Lower' });
+
+            new ResizeObserver(entries => {
+                if (entries.length === 0 || !chart) return;
+                const { width, height } = entries[0].contentRect;
+                chart.resize(width, height);
+            }).observe(chartContainer);
+        }
+
+        // Rolling indicator calculations
+        function calculateEMA(data, period) {
+            const ema = [];
+            if (data.length === 0) return ema;
+            const k = 2 / (period + 1);
+            let prev = data[0].close;
+            ema.push({ time: data[0].time, value: prev });
+            for (let i = 1; i < data.length; i++) {
+                const val = data[i].close * k + prev * (1 - k);
+                ema.push({ time: data[i].time, value: val });
+                prev = val;
+            }
+            return ema;
+        }
+
+        function calculateBollingerBands(data, period, stdDevMulti) {
+            const upper = [];
+            const lower = [];
+            if (data.length < period) return { upper, lower };
+            
+            for (let i = period - 1; i < data.length; i++) {
+                const slice = data.slice(i - period + 1, i + 1);
+                const closes = slice.map(c => c.close);
+                const sum = closes.reduce((a, b) => a + b, 0);
+                const mean = sum / period;
+                
+                const squareDiffs = closes.map(c => Math.pow(c - mean, 2));
+                const variance = squareDiffs.reduce((a, b) => a + b, 0) / period;
+                const stdDev = Math.sqrt(variance);
+                
+                upper.push({ time: data[i].time, value: mean + stdDevMulti * stdDev });
+                lower.push({ time: data[i].time, value: mean - stdDevMulti * stdDev });
+            }
+            return { upper, lower };
+        }
+
+        function updateChartMarkers(trades, ohlcv) {
+            if (!trades || !ohlcv || ohlcv.length === 0) return;
+            const markers = [];
+            
+            trades.forEach(trade => {
+                const dateObj = new Date(trade.timestamp);
+                const tradeTimeSecs = Math.floor(dateObj.getTime() / 1000);
+                
+                let closestTime = null;
+                let minDiff = Infinity;
+                
+                ohlcv.forEach(c => {
+                    const diff = Math.abs(c.time - tradeTimeSecs);
+                    if (diff < minDiff && diff <= 3600 * 24) {
+                        minDiff = diff;
+                        closestTime = c.time;
+                    }
+                });
+                
+                if (closestTime !== null) {
+                    const isBuy = trade.side === "BUY" || trade.side === "ARB";
+                    markers.push({
+                        time: closestTime,
+                        position: isBuy ? 'belowBar' : 'aboveBar',
+                        color: isBuy ? '#10b981' : '#ef4444',
+                        shape: isBuy ? 'arrowUp' : 'arrowDown',
+                        text: `${trade.side}`,
+                        size: 1.2
+                    });
+                }
+            });
+            
+            markers.sort((a, b) => a.time - b.time);
+            
+            const uniqueMarkers = [];
+            const seenTimes = new Set();
+            for (let i = markers.length - 1; i >= 0; i--) {
+                const key = `${markers[i].time}_${markers[i].position}`;
+                if (!seenTimes.has(key)) {
+                    uniqueMarkers.push(markers[i]);
+                    seenTimes.add(key);
+                }
+            }
+            uniqueMarkers.reverse();
+            candleSeries.setMarkers(uniqueMarkers);
+        }
+
+        async function fetchDetailData() {
+            try {
+                const response = await fetch('./data/dashboard_data.json');
+                if (!response.ok) return;
+                const data = await response.json();
+                
+                // Find bot metrics
+                let botMetrics = null;
+                let arenaDetails = null;
+                
+                const keys = Object.keys(data.arenas);
+                for (let key of keys) {
+                    const arena = data.arenas[key];
+                    const found = arena.bots.find(b => b.name === botName);
+                    if (found) {
+                        botMetrics = found;
+                        arenaDetails = arena;
+                        break;
+                    }
+                }
+                
+                if (!botMetrics) {
+                    document.getElementById('thinking-box').innerText = `Error: Bot '${botName}' not found in live nodes.`;
+                    return;
+                }
+
+                // Render page details
+                document.getElementById('console-title').innerText = `${botMetrics.name} Core Console`;
+                document.getElementById('last-update').innerText = `Updated: ${data.timestamp}`;
+                
+                // Badges
+                const badge = document.getElementById('bot-risk-badge');
+                badge.innerText = botMetrics.risk_profile;
+                if (botMetrics.risk_profile === 'Conservative') {
+                    badge.className = "px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20";
+                } else if (botMetrics.risk_profile === 'Moderate') {
+                    badge.className = "px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20";
+                } else {
+                    badge.className = "px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md bg-pink-500/10 text-pink-400 border border-pink-500/20";
+                }
+
+                 // Spec details
+                 document.getElementById('spec-name').innerText = botMetrics.name;
+                 document.getElementById('spec-symbol').innerText = botMetrics.symbol;
+                 document.getElementById('spec-risk').innerText = botMetrics.risk_profile;
+                 document.getElementById('spec-arena').innerText = arenaDetails.name;
+                 
+                 // Show / Hide Meme Specific Rows
+                 const mintRow = document.getElementById('spec-mint-row');
+                 const progressRow = document.getElementById('spec-progress-row');
+                 
+                 if (botMetrics.name.includes("Meme") || arenaDetails.name.includes("pump.fun")) {
+                     mintRow.classList.remove('hidden');
+                     progressRow.classList.remove('hidden');
+                     
+                     if (botMetrics.mint_address) {
+                         const mint = botMetrics.mint_address;
+                         const shortMint = mint.substring(0, 6) + '...' + mint.substring(mint.length - 4);
+                         const progress = botMetrics.bonding_curve_progress || 0;
+                         const isGraduated = progress >= 100;
+                         const targetUrl = isGraduated 
+                             ? `https://dexscreener.com/solana/${mint}` 
+                             : `https://pump.fun/coin/${mint}`;
+                             
+                         document.getElementById('spec-mint').innerHTML = `<a href="${targetUrl}" target="_blank" class="hover:underline flex items-center gap-1">${shortMint} <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>`;
+                         document.getElementById('spec-progress-text').innerText = isGraduated ? 'Graduated (Raydium)' : `${progress.toFixed(1)}%`;
+                         document.getElementById('spec-progress-text').className = isGraduated ? 'font-bold text-emerald-400' : 'font-bold text-indigo-300';
+                         
+                         const pBar = document.getElementById('spec-progress-bar');
+                         pBar.style.width = `${progress}%`;
+                         pBar.className = isGraduated ? 'bg-emerald-500 h-1.5 rounded-full' : 'bg-indigo-500 h-1.5 rounded-full';
+                     } else {
+                         document.getElementById('spec-mint').innerText = 'None (Scanning)';
+                         document.getElementById('spec-progress-text').innerText = '0.0%';
+                         document.getElementById('spec-progress-text').className = 'font-bold text-gray-500';
+                         document.getElementById('spec-progress-bar').style.width = '0%';
+                     }
+                 } else {
+                     mintRow.classList.add('hidden');
+                     progressRow.classList.add('hidden');
+                 }
+                 
+                 const arbRow = document.getElementById('spec-arb-row');
+                 if (botMetrics.name.includes("Arb") || arenaDetails.name.includes("Arbitrage")) {
+                     arbRow.classList.remove('hidden');
+                 } else {
+                     arbRow.classList.add('hidden');
+                 }
+                 
+                 // Descriptions
+                 let desc = '';
+                 if (botMetrics.name.includes("Meme")) {
+                     if (botMetrics.risk_profile === 'Conservative') {
+                         desc = 'Aegis-Meme: Conservative Raydium Graduation Sniper. Buys immediately upon graduation/migration to Raydium (complete = True). Triggers exit on a 15% profit target or 5% stop-loss.';
+                     } else if (botMetrics.risk_profile === 'Moderate') {
+                         desc = 'Vanguard-Meme: Moderate Volume Velocity Sniper. Buys mid-curve when a coin increases in market cap by >10% within 20s. Exits when bonding curve progress advances by 15% or on a 7% stop-loss.';
+                     } else {
+                         desc = 'Phoenix-Meme: Aggressive Dev-Buy Sniper. Detects newly launched tokens (<120s old) where the developer buy accounts for 4% to 9% of supply. Targets a 50% breakout or exits on a 10% trailing stop-loss.';
+                     }
+                 } else if (botMetrics.risk_profile === 'Conservative') {
+                     desc = botMetrics.name.includes("Arb") 
+                         ? 'Monitors WAX pool prices on Alcor DEX vs central exchange feeds, simulating arbitrage trades with custom trading and bridge fees.'
+                         : 'Captures micro profits from short-term oscillations by establishing buy/sell grids around a moving reference price.';
+                 } else if (botMetrics.risk_profile === 'Moderate') {
+                     desc = botMetrics.name.includes("Arb")
+                         ? 'Traces triangular arbitrage yields through WAX pool loops on Alcor DEX (WAX ➡️ BRWL ➡️ USDF ➡️ WAX), factoring in DEX swap fees.'
+                         : 'Executes mean reversion trades by computing rolling RSI boundaries and Bollinger standard deviation envelopes.';
+                 } else {
+                     desc = botMetrics.name.includes("Arb")
+                         ? 'Tracks cross-chain WAX price spreads between mainnet Alcor DEX and wrapped Binance Smart Chain bridges, accounting for bridge slippage.'
+                         : 'Triggers momentum breakouts by verifying EMA 9/21 crossovers alongside MACD bullish histogram trends, securing cash using trailing stops.';
+                 }
+                 document.getElementById('spec-description').innerText = desc;
+ 
+                 // Metrics
+                 const isPepe = botMetrics.symbol.includes("PEPE") || botMetrics.name.includes("Meme") || botMetrics.symbol.includes("Launchpad") || botMetrics.symbol.length > 8;
+                 const decimals = isPepe ? 6 : botMetrics.symbol.startsWith("WAX") ? 4 : 2;
+ 
+                 document.getElementById('metric-equity').innerText = `$${botMetrics.total_equity.toFixed(2)}`;
+                 
+                 const retEl = document.getElementById('metric-return');
+                 retEl.innerText = `${botMetrics.total_return_pct >= 0 ? '+' : ''}${botMetrics.total_return_pct.toFixed(2)}% ROI`;
+                 retEl.className = botMetrics.total_return_pct >= 0 ? "text-[10px] font-extrabold text-emerald-400" : "text-[10px] font-extrabold text-rose-500";
+                 
+                 document.getElementById('metric-win-rate').innerText = `${botMetrics.win_rate.toFixed(1)}%`;
+                 document.getElementById('metric-trades-count').innerText = `${botMetrics.total_trades} trade execution logs`;
+                 
+                 const assetBal = botMetrics.crypto_balance !== undefined ? botMetrics.crypto_balance : (botMetrics.share_balance || 0.0);
+                 document.getElementById('metric-asset-balance').innerText = `${assetBal.toFixed(4)} unit(s)`;
+                 document.getElementById('metric-cash-balance').innerText = `Cash: $${botMetrics.usd_balance.toFixed(2)}`;
+ 
+                 // Thinking Box
+                 document.getElementById('thinking-box').innerText = botMetrics.thinking || "Analyzing indicators...";
+
+                 // Load Memory / Learning Progress for Autonomous Bots
+                 if (['Alice', 'Bob', 'Charlie'].includes(botMetrics.name)) {
+                     document.getElementById('memory-section').style.display = 'flex';
+                     fetch(`./data/memory_${botMetrics.name.toLowerCase()}.json`)
+                         .then(res => res.json())
+                         .then(memory => {
+                             const lessons = memory.lessons || [];
+                             if (lessons.length === 0) {
+                                 document.getElementById('memory-box').innerHTML = "<span class='text-gray-500 italic'>No completed trades yet to learn from.</span>";
+                             } else {
+                                 document.getElementById('memory-box').innerHTML = lessons.map(l => `<div class="mb-2 pb-2 border-b border-gray-800/50 flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> <span>${l}</span></div>`).reverse().join('');
+                             }
+                         })
+                         .catch(err => {
+                             document.getElementById('memory-box').innerText = "Awaiting first trade completion to begin learning.";
+                         });
+                 }
+ 
+                 // Chart setup
+                 let chartSymbol = botMetrics.symbol;
+                 if (botMetrics.name.includes("Meme") || botMetrics.symbol === "SOL/Launchpad") {
+                     if (botMetrics.mint_address && data.ohlcv_data[botMetrics.mint_address]) {
+                         chartSymbol = botMetrics.mint_address;
+                     } else {
+                         chartSymbol = "SOL/USDT";
+                     }
+                 }
+                 
+                 document.getElementById('chart-title').innerText = `${botMetrics.symbol} Live Candlestick Feed`;
+                 const candles = data.ohlcv_data[chartSymbol] || [];
+                if (candles.length > 0 && candleSeries) {
+                    candleSeries.setData(candles);
+                    const ema9 = calculateEMA(candles, 9);
+                    const ema21 = calculateEMA(candles, 21);
+                    const bb = calculateBollingerBands(candles, 20, 2);
+                    
+                    ema9Series.setData(ema9);
+                    ema21Series.setData(ema21);
+                    bbUpperSeries.setData(bb.upper);
+                    bbLowerSeries.setData(bb.lower);
+
+                    // Filter trades specifically for this bot
+                    const botTrades = data.recent_trades.filter(t => t.bot_name === botMetrics.name);
+                    updateChartMarkers(botTrades, candles);
+                }
+
+                const tbody = document.getElementById('trades-tbody');
+                const filteredTrades = data.recent_trades.filter(t => t.bot_name === botMetrics.name);
+                if (filteredTrades.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-gray-500 font-medium">No execution trades recorded for this bot.</td></tr>';
+                } else {
+                    tbody.innerHTML = filteredTrades.map(trade => {
+                        const sideColor = trade.side === "BUY" || trade.side === "ARB" ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" : "text-rose-400 bg-rose-500/10 border-rose-500/20";
+                        const feePaid = trade.fee_usd !== undefined ? `$${trade.fee_usd.toFixed(4)}` : "$0.0000";
+                        
+                        let pnlHtml = `$${trade.total_usd.toFixed(4)} Cost`; // Fallback for BUY
+                        if (trade.side === "SELL" || trade.side === "LIQUIDATION") {
+                            const pnlVal = trade.realized_pnl !== undefined ? trade.realized_pnl : (trade.total_usd || 0.0);
+                            const pnlColor = pnlVal >= 0 ? "text-emerald-400" : "text-rose-500";
+                            pnlHtml = `<span class="${pnlColor} font-bold">${pnlVal >= 0 ? '+' : ''}$${pnlVal.toFixed(4)} PNL</span>`;
+                        }
+                        
+                        let priceHtml = `$${trade.price.toFixed(decimals)}`;
+                        if ((trade.side === "SELL" || trade.side === "LIQUIDATION") && trade.entry_price !== undefined) {
+                            priceHtml = `<div class="flex flex-col"><span class="text-[9px] text-gray-500">Entry: $${trade.entry_price.toFixed(decimals)}</span><span>Exit: $${trade.price.toFixed(decimals)}</span></div>`;
+                        }
+
+                        return `
+                            <tr class="hover:bg-white/[0.01] transition-colors duration-150">
+                                <td class="py-3 pl-2 text-gray-400">${trade.timestamp}</td>
+                                <td class="py-3"><span class="px-2 py-0.5 rounded font-extrabold uppercase ${sideColor}">${trade.side}</span></td>
+                                <td class="py-3 font-mono font-bold text-indigo-300">${trade.symbol || botMetrics.symbol}</td>
+                                <td class="py-3 text-right font-mono text-gray-200">${trade.amount.toFixed(4)}</td>
+                                <td class="py-3 text-right font-mono text-gray-300">${priceHtml}</td>
+                                <td class="py-3 text-right font-mono text-amber-500">${feePaid}</td>
+                                <td class="py-3 text-right pr-2 font-mono text-white">${pnlHtml}</td>
+                            </tr>
+                        `;
+                    }).reverse().join('');
+                }
+
+            } catch (e) {
+                console.error("Failed to load details payload:", e);
+            }
+        }
+
+        // Initializer
+        initChart();
+        fetchDetailData();
+        setInterval(fetchDetailData, 4000);
+    </script>
+</body>
+</html>

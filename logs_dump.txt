@@ -1,0 +1,224 @@
+[TAILING] Tailing last 200 lines for [arena_runner] process (change the value with --lines option)
+/root/.pm2/logs/arena-runner-error.log last 200 lines:
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_price' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_alcor_pools' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_pump_tokens' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_stock_ohlcv' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | /root/crypto-trading-arena/arena_runner.py:418: RuntimeWarning: coroutine 'DataManager.fetch_ohlcv' was never awaited
+0|arena_ru |   "crypto_news": data_manager.fetch_crypto_news()
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | <sys>:0: RuntimeWarning: coroutine 'DataManager.fetch_crypto_news' was never awaited
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+0|arena_ru | <sys>:0: RuntimeWarning: coroutine 'DataManager.fetch_screener_assets' was never awaited
+0|arena_ru | RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+
+/root/.pm2/logs/arena-runner-out.log last 200 lines:
+0|arena_ru | [2026-06-21 19:03:05] [INFO] Trade event: Aegis-Crypto executed SELL of 0.0009 units at $74.28
+0|arena_ru | [Broker - ERROR] Alpaca order failed: {'code': 42210000, 'message': 'asset "PIXELJOTCHUA" not found'}
+0|arena_ru | 🟢 [Aegis-Meme] Raydium graduation snipe on Pixel Jotchua at $0.000141
+0|arena_ru | [2026-06-21 19:03:06] [INFO] Trade event: Aegis-Meme executed BUY of 15435365.2136 units at $0.000141
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [Broker - ERROR] Alpaca order failed: {'code': 42210000, 'message': 'asset "PIXELJOTCHUA" not found'}
+0|arena_ru | 🔴 [Aegis-Meme] Sold Pixel Jotchua due to Stop Loss (-5%) Hit at $0.000132 (ROI: -6.37%)
+0|arena_ru | [2026-06-21 19:03:38] [INFO] Trade event: Aegis-Meme executed SELL of 15435365.2136 units at $0.000132
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [Broker - ERROR] Alpaca order failed: {'code': 40310000, 'existing_order_id': 'b1219f27-1357-4b24-8d95-3e24ac7653e8', 'message': 'potential wash trade detected. use complex orders', 'reject_reason': 'opposite side market/stop order exists'}
+0|arena_ru | 🔴 [Phoenix-Crypto] SELL signal at $74.31 due to: Overbought RSI Reversal
+0|arena_ru | [2026-06-21 19:18:08] [INFO] Trade event: Phoenix-Crypto executed SELL of 1.0303 units at $74.31
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [Broker - ERROR] Alpaca order failed: {'code': 42210000, 'message': 'asset "Unlocky" not found'}
+0|arena_ru | 🟢 [Aegis-Meme] Raydium graduation snipe on Unlocky.site at $0.000020
+0|arena_ru | [2026-06-21 19:41:07] [INFO] Trade event: Aegis-Meme executed BUY of 102854316.3233 units at $0.00
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [Broker - ERROR] Alpaca order failed: {'code': 42210000, 'message': 'asset "Unlocky" not found'}
+0|arena_ru | 🔴 [Aegis-Meme] Sold Unlocky.site due to Profit Target (+15%) Hit at $0.000026 (ROI: 28.16%)
+0|arena_ru | [2026-06-21 19:42:44] [INFO] Trade event: Aegis-Meme executed SELL of 102854316.3233 units at $0.000026
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [Broker - ERROR] Alpaca order failed: {'code': 40310000, 'existing_order_id': 'b1219f27-1357-4b24-8d95-3e24ac7653e8', 'message': 'potential wash trade detected. use complex orders', 'reject_reason': 'opposite side market/stop order exists'}
+0|arena_ru | 🔴 [Aegis-Crypto] Sell grid triggered at $74.44
+0|arena_ru | [2026-06-21 19:50:15] [INFO] Trade event: Aegis-Crypto executed SELL of 0.0007 units at $74.44
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Alice] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Alice] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Bob] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Bob] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+0|arena_ru | [AIBrain] Ollama error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+0|arena_ru | [AIBrain/Charlie] Gemini rate limited (429). Trying OpenRouter...
+0|arena_ru | [AIBrain/Charlie] All providers exhausted. Cooldown 1 min.
+0|arena_ru | [DataManager - WARNING] Failed to query live WAXP price: 'DataManager' object has no attribute '_fetch_price_sync'. Using fallback $0.0460
+

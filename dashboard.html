@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity 12-Bot Trading Arena</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- TradingView Lightweight Charts standalone script -->
+    <script type="text/javascript" src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #0b0f19 0%, #05070a 100%);
+        }
+        .glass {
+            background: rgba(13, 18, 30, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen flex flex-col antialiased custom-scroll">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-24 right-6 z-[9999] flex flex-col gap-3"></div>
+
+    <!-- Header -->
+    <header class="border-b border-gray-800/80 bg-gray-950/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="h-11 w-11 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-chart-line text-lg text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">Antigravity Trading Arena</h1>
+                    <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">12-Bot Multi-Arena Quantitative Terminal</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-4">
+                <!-- System status badge -->
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Single-Process Loop Running</span>
+                </div>
+                <!-- VPS Metric badge (Simulated based on design constraints) -->
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20">
+                    <i class="fa-solid fa-server text-[10px] text-indigo-400"></i>
+                    <span class="text-[10px] font-semibold text-indigo-300">VPS RAM: <span id="vps-ram">48 MB</span></span>
+                </div>
+                <!-- Fetch Status -->
+                <div id="last-update" class="text-xs text-gray-400 font-medium">
+                    Waiting for data...
+                </div>
+                <!-- API Cost Tracker badge -->
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20">
+                    <i class="fa-solid fa-coins text-[10px] text-pink-400"></i>
+                    <span class="text-[10px] font-semibold text-pink-300">API Cost: <span id="api-cost-tracker">$0.00</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-6 flex flex-col gap-6">
+
+        <!-- Main Dashboard Navigation -->
+        <div class="flex items-center gap-2 border-b border-gray-800 pb-2 overflow-x-auto">
+            <button onclick="switchMainTab('overview')" id="nav-overview" class="px-4 py-2 rounded-lg text-sm font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 transition-colors whitespace-nowrap">Overview</button>
+            <button onclick="switchMainTab('positions')" id="nav-positions" class="px-4 py-2 rounded-lg text-sm font-bold bg-transparent text-gray-500 hover:text-gray-300 transition-colors whitespace-nowrap">Positions</button>
+            <button onclick="switchMainTab('taxes')" id="nav-taxes" class="px-4 py-2 rounded-lg text-sm font-bold bg-transparent text-gray-500 hover:text-gray-300 transition-colors whitespace-nowrap">Taxes (Malta)</button>
+            <button onclick="switchMainTab('earnings')" id="nav-earnings" class="px-4 py-2 rounded-lg text-sm font-bold bg-transparent text-gray-500 hover:text-gray-300 transition-colors whitespace-nowrap">Earnings Strategy</button>
+            <button onclick="switchMainTab('notifications')" id="nav-notifications" class="px-4 py-2 rounded-lg text-sm font-bold bg-transparent text-gray-500 hover:text-gray-300 transition-colors whitespace-nowrap">Notifications</button>
+        </div>
+
+        <!-- View: Overview -->
+        <div id="view-overview" class="space-y-6">
+
+        <!-- Top Overview Statistics -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <div class="glass p-5 rounded-2xl flex flex-col justify-between relative overflow-hidden group border-l-4 border-indigo-500">
+                <div class="absolute -right-4 -bottom-4 opacity-5 text-6xl text-indigo-500 group-hover:scale-110 transition-transform duration-300">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Experiment 1: Algorithmic Arenas</span>
+                <div class="flex items-baseline gap-2 mt-2">
+                    <span id="algo-balance" class="text-3xl font-extrabold text-white">$0.00</span>
+                    <span id="algo-return-pct" class="text-sm font-extrabold text-gray-400">0.00%</span>
+                </div>
+                <div class="text-[10px] text-gray-500 mt-2 font-medium">Starting Capital: <span id="algo-starting" class="text-gray-300 font-bold">$1200.00</span></div>
+            </div>
+
+            <div class="glass p-5 rounded-2xl flex flex-col justify-between relative overflow-hidden group border-l-4 border-pink-500">
+                <div class="absolute -right-4 -bottom-4 opacity-5 text-6xl text-pink-500 group-hover:scale-110 transition-transform duration-300">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Experiment 2: Autonomous Intelligence (ABC)</span>
+                <div class="flex items-baseline gap-2 mt-2">
+                    <span id="auto-balance" class="text-3xl font-extrabold text-white">$0.00</span>
+                    <span id="auto-return-pct" class="text-sm font-extrabold text-gray-400">0.00%</span>
+                </div>
+                <div class="text-[10px] text-gray-500 mt-2 font-medium">Starting Capital: <span id="auto-starting" class="text-gray-300 font-bold">$300.00</span></div>
+            </div>
+
+        </div>
+
+        <!-- Portfolio Balance Chart -->
+        <div class="glass p-5 rounded-2xl mb-6 border border-emerald-500/20">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-base font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-chart-area text-emerald-500"></i> Total Portfolio Equity
+                </h2>
+                <div class="text-xs font-mono text-gray-400">Live Aggregate Timeseries</div>
+            </div>
+            <div id="portfolio-chart-container" class="h-[250px] w-full bg-[#07090e]/80 rounded-xl overflow-hidden border border-gray-900"></div>
+        </div>
+
+        <!-- Comparison Leaderboard -->
+        <div class="glass p-5 rounded-2xl">
+            <h2 class="text-base font-extrabold mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-trophy text-amber-400"></i> Arena Leaderboard (Sorted by ROI)
+            </h2>
+            <div class="overflow-x-auto custom-scroll">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-gray-800 text-gray-400 font-bold uppercase tracking-wider">
+                            <th class="pb-3 pl-2">Rank</th>
+                            <th class="pb-3">Bot Name</th>
+                            <th class="pb-3">Arena</th>
+                            <th class="pb-3">Symbol</th>
+                            <th class="pb-3 text-right">USD Balance</th>
+                            <th class="pb-3 text-right">Asset Position</th>
+                            <th class="pb-3 text-right">Total Equity</th>
+                            <th class="pb-3 text-right">Win Rate</th>
+                            <th class="pb-3 text-right">Trades</th>
+                            <th class="pb-3 text-right pr-2">Return</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body" class="divide-y divide-gray-800/50">
+                        <tr>
+                            <td colspan="10" class="py-8 text-center text-gray-500 font-medium">Loading competitors ledger...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Live Chart & Overlays -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Lightweight Chart -->
+            <div class="glass p-5 rounded-2xl lg:col-span-2 flex flex-col">
+                <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-chart-candlestick text-indigo-500"></i>
+                        <h2 class="text-base font-bold">TradingView Indicator Terminal</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-gray-500 font-semibold">Active Chart Asset:</span>
+                        <select id="asset-selector" onchange="switchAsset()" class="bg-gray-900 border border-gray-800 rounded px-2.5 py-1 text-xs text-indigo-300 font-bold focus:outline-none focus:border-indigo-500">
+                            <option value="SOL/USDT">SOL/USDT (Crypto)</option>
+                            <option value="SPY">SPY (Stock Index)</option>
+                            <option value="GLD">GLD (Gold ETF)</option>
+                            <option value="AAPL">AAPL (Tech Stock)</option>
+                            <option value="DOGE/USDT">DOGE/USDT (Meme)</option>
+                            <option value="PEPE/USDT">PEPE/USDT (Meme)</option>
+                            <option value="BONK/USDT">BONK/USDT (Meme)</option>
+                            <option value="WAX/USDT">WAX/USDT (Arbitrage)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Chart Legends -->
+                <div class="flex flex-wrap gap-4 text-[10px] font-bold pb-2 text-gray-400">
+                    <div class="flex items-center gap-1.5">
+                        <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Up Candle
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="h-2 w-2 rounded-full bg-rose-500"></span> Down Candle
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="h-0.5 w-3 bg-[#ff9800]"></span> EMA 9
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="h-0.5 w-3 bg-[#e91e63]"></span> EMA 21
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="h-0.5 w-3 border-t border-dashed border-indigo-400"></span> Bollinger Bands
+                    </div>
+                </div>
+
+                <div id="chart-container" class="h-[380px] w-full bg-[#07090e]/80 rounded-xl overflow-hidden border border-gray-900"></div>
+            </div>
+
+            <!-- Trade History Log -->
+            <div class="glass p-5 rounded-2xl flex flex-col h-[480px]">
+                <h2 class="text-base font-extrabold mb-3 flex items-center gap-2 border-b border-gray-800 pb-2">
+                    <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> Trade History Ledger
+                </h2>
+                <div class="flex-1 overflow-y-auto space-y-2 pr-1 custom-scroll" id="trade-log-container">
+                    <p class="text-xs text-gray-500 text-center py-10">Waiting for live executions...</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Arena tabs & individual bot states -->
+        <div class="space-y-4">
+            
+            <!-- Arena Navigation Tabs -->
+            <div class="flex border-b border-gray-800 gap-2 overflow-x-auto pb-1">
+                <button onclick="switchArena('crypto')" id="tab-crypto" class="px-5 py-2.5 text-xs font-bold rounded-t-lg transition-all duration-200 border-b-2 border-indigo-500 text-white bg-indigo-500/5">
+                    <i class="fa-brands fa-ethereum mr-1"></i> Crypto Arena
+                </button>
+                <button onclick="switchArena('stocks')" id="tab-stocks" class="px-5 py-2.5 text-xs font-bold rounded-t-lg transition-all duration-200 border-b-2 border-transparent text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-vault mr-1"></i> Stocks & Gold
+                </button>
+                <button onclick="switchArena('meme')" id="tab-meme" class="px-5 py-2.5 text-xs font-bold rounded-t-lg transition-all duration-200 border-b-2 border-transparent text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-rocket mr-1"></i> Memecoins
+                </button>
+                <button onclick="switchArena('arbitrage')" id="tab-arbitrage" class="px-5 py-2.5 text-xs font-bold rounded-t-lg transition-all duration-200 border-b-2 border-transparent text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-shuffle mr-1"></i> WAX Arbitrage
+                </button>
+                <button onclick="switchArena('autonomous')" id="tab-autonomous" class="px-5 py-2.5 text-xs font-bold rounded-t-lg transition-all duration-200 border-b-2 border-transparent text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-brain text-purple-400 mr-1"></i> Autonomous AI
+                </button>
+            </div>
+
+            <!-- Bot cards grid for active arena -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="active-bots-container">
+                <!-- Rendered dynamically -->
+            </div>
+
+        </div>
+
+        <!-- System Activity Console -->
+        <div class="glass p-5 rounded-2xl flex flex-col h-[320px]">
+            <h2 class="text-base font-extrabold mb-3 flex items-center gap-2 border-b border-gray-800 pb-2">
+                <i class="fa-solid fa-terminal text-emerald-500"></i> Multi-Arena Local Logs
+            </h2>
+            <div class="flex-1 overflow-y-auto font-mono text-[10px] text-gray-400 bg-black/60 p-3 rounded-lg border border-gray-900 space-y-1.5 custom-scroll" id="system-log-container">
+                <p class="text-gray-600">Syncing with engine console stream...</p>
+            </div>
+        </div>
+        </div> <!-- End of Overview View -->
+
+        <!-- View: Positions -->
+        <div id="view-positions" class="hidden space-y-6">
+            <div class="glass p-5 rounded-2xl">
+                <h2 class="text-base font-extrabold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-crosshairs text-indigo-500"></i> Open Positions & Targets
+                </h2>
+                <div class="overflow-x-auto custom-scroll">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-gray-800 text-gray-400 font-bold uppercase tracking-wider">
+                                <th class="pb-3 pl-2">Bot Name</th>
+                                <th class="pb-3">Arena</th>
+                                <th class="pb-3">Asset</th>
+                                <th class="pb-3 text-right">Entry Price</th>
+                                <th class="pb-3 text-right">Current Value</th>
+                                <th class="pb-3 text-right">Unrealized PnL</th>
+                                <th class="pb-3 text-right">Suggested TP/SL</th>
+                                <th class="pb-3 text-right pr-2">Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody id="positions-body" class="divide-y divide-gray-800/50">
+                            <tr><td colspan="8" class="text-center py-8 text-gray-500 font-medium">Loading positions...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Taxes -->
+        <div id="view-taxes" class="hidden space-y-6">
+            <div class="glass p-6 rounded-2xl border border-indigo-500/20 relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-5 text-9xl text-indigo-500 pointer-events-none">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+                <h2 class="text-xl font-extrabold mb-2 text-white flex items-center gap-2">
+                    <i class="fa-solid fa-file-invoice-dollar text-emerald-400"></i> Malta Tax Estimator
+                </h2>
+                <p class="text-xs text-gray-400 font-medium mb-6 max-w-3xl leading-relaxed">
+                    Under Maltese law, habitual day trading of crypto assets is generally treated as <strong class="text-indigo-300">Trading Income</strong> rather than capital gains. 
+                    This subjects the profits to the standard corporate tax rate of 35%. However, if structured through a Malta holding company owned by non-resident shareholders, 
+                    the <strong class="text-emerald-400">6/7ths Refund Scheme</strong> can reduce the effective tax rate to just 5%. 
+                    <br><br>
+                    <em class="text-gray-500">Disclaimer: This is an automated estimate for educational purposes, not formal tax advice.</em>
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gray-900/60 border border-gray-800 rounded-xl p-5">
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-gray-500">Gross Realized PnL</span>
+                        <div id="tax-realized-pnl" class="text-3xl font-black text-white mt-2">$0.00</div>
+                        <div class="text-xs text-gray-400 mt-2">Total profit closed out from trades</div>
+                    </div>
+                    <div class="bg-rose-500/5 border border-rose-500/20 rounded-xl p-5 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-3 opacity-20 text-3xl text-rose-500"><i class="fa-solid fa-building-columns"></i></div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400">Standard Corporate Tax (35%)</span>
+                        <div id="tax-standard" class="text-3xl font-black text-white mt-2">$0.00</div>
+                        <div class="text-xs text-rose-500/70 mt-2 font-medium">Without refund scheme</div>
+                    </div>
+                    <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-5 relative overflow-hidden shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+                        <div class="absolute top-0 right-0 p-3 opacity-20 text-3xl text-emerald-500"><i class="fa-solid fa-percent"></i></div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Effective Tax with Refund (5%)</span>
+                        <div id="tax-refund" class="text-3xl font-black text-emerald-300 mt-2">$0.00</div>
+                        <div class="text-xs text-emerald-500/70 mt-2 font-medium">Optimal Malta structure</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Earnings -->
+        <div id="view-earnings" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Strategy 1 -->
+                <div class="glass p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 opacity-5 text-8xl text-emerald-500 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider rounded-md bg-emerald-500/20 text-emerald-400">Strategy 1</span>
+                            <h3 class="text-lg font-extrabold text-white mt-2">Passive Income</h3>
+                            <p class="text-[11px] text-gray-400 mt-1 font-medium">Goal: Pocket $100 a day to achieve stable passive income.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 mt-6">
+                        <div class="flex justify-between items-end">
+                            <span class="text-3xl font-black text-emerald-400" id="earn-daily-pnl">$0.00</span>
+                            <span class="text-xs font-bold text-gray-500 mb-1">/ $100.00 (Today)</span>
+                        </div>
+                        <div class="w-full bg-gray-900 rounded-full h-2">
+                            <div id="earn-daily-bar" class="bg-emerald-500 h-2 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)] transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                        <p class="text-[10px] text-gray-500 text-right font-medium" id="earn-daily-pct">0% of daily goal</p>
+                    </div>
+                </div>
+
+                <!-- Strategy 2 -->
+                <div class="glass p-6 rounded-2xl relative overflow-hidden group border border-indigo-500/20">
+                    <div class="absolute -right-6 -bottom-6 opacity-5 text-8xl text-indigo-500 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider rounded-md bg-indigo-500/20 text-indigo-400">Strategy 2</span>
+                            <h3 class="text-lg font-extrabold text-white mt-2">Double & Reset</h3>
+                            <p class="text-[11px] text-gray-400 mt-1 font-medium">Goal: Reinvest until capital reaches 2x ($2,400), then pocket profit & reset.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 mt-6">
+                        <div class="flex justify-between items-end">
+                            <span class="text-3xl font-black text-indigo-400" id="earn-double-val">$1200.00</span>
+                            <span class="text-xs font-bold text-gray-500 mb-1">/ $2400.00</span>
+                        </div>
+                        <div class="w-full bg-gray-900 rounded-full h-2">
+                            <div id="earn-double-bar" class="bg-indigo-500 h-2 rounded-full shadow-[0_0_10px_rgba(99,102,241,0.5)] transition-all duration-1000" style="width: 50%"></div>
+                        </div>
+                        <p class="text-[10px] text-gray-500 text-right font-medium" id="earn-double-pct">50% towards 2x milestone</p>
+                    </div>
+                </div>
+
+                <!-- Strategy 3 -->
+                <div class="glass p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 opacity-5 text-8xl text-pink-500 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider rounded-md bg-pink-500/20 text-pink-400">Strategy 3</span>
+                            <h3 class="text-lg font-extrabold text-white mt-2">Compound Growth</h3>
+                            <p class="text-[11px] text-gray-400 mt-1 font-medium">Goal: Never pocket anything. Keep reusing capital to achieve exponential growth.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 mt-6">
+                        <div class="flex justify-between items-end">
+                            <span class="text-3xl font-black text-pink-400" id="earn-comp-val">0.00%</span>
+                            <span class="text-xs font-bold text-gray-500 mb-1">Total ROI</span>
+                        </div>
+                        <div class="p-3 bg-gray-900/50 rounded-lg border border-gray-800 mt-2">
+                            <div class="flex justify-between text-[10px] text-gray-400 mb-1">
+                                <span>Initial Capital:</span>
+                                <span class="font-bold text-gray-300" id="earn-comp-initial">$1200.00</span>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-400 mb-1">
+                                <span>Total Profit (Unrealized+Realized):</span>
+                                <span class="font-bold" id="earn-comp-profit">$0.00</span>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-400">
+                                <span>Daily ROI Pace:</span>
+                                <span class="font-bold text-indigo-300" id="earn-comp-proj">Calculating...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    
+        <!-- View: Notifications -->
+        <div id="view-notifications" class="space-y-6 hidden">
+            <div class="glass p-6 rounded-2xl border border-gray-800">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-bell text-xl text-indigo-400"></i>
+                        <h2 class="text-xl font-extrabold text-white">Notification Center</h2>
+                    </div>
+                </div>
+                <div id="notification-center-list" class="space-y-3 max-h-[600px] overflow-y-auto custom-scroll pr-2">
+                    <p class="text-xs text-gray-500 font-medium">No critical events or warnings have been recorded.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800/80 bg-gray-950/60 py-4 text-center text-xs text-gray-500 mt-auto">
+        Powered by Antigravity Quantitative Trading System • Single event-loop execution engine optimized for low-end VPS.
+    </footer>
+
+    <script>
+        let chart = null;
+        let candleSeries = null;
+        let ema9Series = null;
+        let ema21Series = null;
+        let bbUpperSeries = null;
+        let bbLowerSeries = null;
+        
+        let portfolioChart = null;
+        let portfolioAreaSeries = null;
+        
+        let globalData = null;
+        let currentArena = 'crypto';
+        let currentAsset = 'SOL/USDT';
+
+        function initChart() {
+            const chartContainer = document.getElementById('chart-container');
+            chart = LightweightCharts.createChart(chartContainer, {
+                layout: {
+                    background: { type: 'solid', color: 'transparent' },
+                    textColor: '#9ca3af',
+                    fontSize: 10,
+                },
+                grid: {
+                    vertLines: { color: 'rgba(31, 41, 55, 0.4)' },
+                    horzLines: { color: 'rgba(31, 41, 55, 0.4)' },
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                timeScale: {
+                    timeVisible: true,
+                    secondsVisible: false,
+                    borderVisible: false,
+                },
+                rightPriceScale: {
+                    borderVisible: false,
+                }
+            });
+            
+            candleSeries = chart.addCandlestickSeries({
+                upColor: '#10b981',
+                downColor: '#ef4444',
+                borderUpColor: '#10b981',
+                borderDownColor: '#ef4444',
+                wickUpColor: '#10b981',
+                wickDownColor: '#ef4444',
+            });
+
+            // EMA Overlays
+            ema9Series = chart.addLineSeries({
+                color: '#ff9800',
+                lineWidth: 1.2,
+                title: 'EMA 9'
+            });
+
+            ema21Series = chart.addLineSeries({
+                color: '#e91e63',
+                lineWidth: 1.2,
+                title: 'EMA 21'
+            });
+
+            // Bollinger Bands Overlays
+            bbUpperSeries = chart.addLineSeries({
+                color: 'rgba(129, 140, 248, 0.35)',
+                lineWidth: 1,
+                lineStyle: LightweightCharts.LineStyle.Dashed,
+                title: 'BB Upper'
+            });
+
+            bbLowerSeries = chart.addLineSeries({
+                color: 'rgba(129, 140, 248, 0.35)',
+                lineWidth: 1,
+                lineStyle: LightweightCharts.LineStyle.Dashed,
+                title: 'BB Lower'
+            });
+
+            new ResizeObserver(entries => {
+                if (entries.length === 0 || !chart) return;
+                const { width, height } = entries[0].contentRect;
+                chart.resize(width, height);
+            }).observe(chartContainer);
+
+            // Initialize Portfolio Chart
+            const portContainer = document.getElementById('portfolio-chart-container');
+            if (portContainer) {
+                portfolioChart = LightweightCharts.createChart(portContainer, {
+                    layout: {
+                        background: { type: 'solid', color: 'transparent' },
+                        textColor: '#9ca3af',
+                        fontSize: 10,
+                    },
+                    grid: {
+                        vertLines: { color: 'rgba(31, 41, 55, 0.4)' },
+                        horzLines: { color: 'rgba(31, 41, 55, 0.4)' },
+                    },
+                    timeScale: {
+                        timeVisible: true,
+                        secondsVisible: false,
+                        borderVisible: false,
+                    },
+                    rightPriceScale: {
+                        borderVisible: false,
+                    }
+                });
+                
+                portfolioAreaSeries = portfolioChart.addAreaSeries({
+                    lineColor: '#10b981',
+                    topColor: 'rgba(16, 185, 129, 0.4)',
+                    bottomColor: 'rgba(16, 185, 129, 0.05)',
+                    lineWidth: 2,
+                });
+
+                new ResizeObserver(entries => {
+                    if (entries.length === 0 || !portfolioChart) return;
+                    const { width, height } = entries[0].contentRect;
+                    portfolioChart.resize(width, height);
+                }).observe(portContainer);
+            }
+        }
+
+        // Indicator Calculations in Frontend
+        function calculateEMA(data, period) {
+            const ema = [];
+            if (data.length === 0) return ema;
+            const k = 2 / (period + 1);
+            let prev = data[0].close;
+            ema.push({ time: data[0].time, value: prev });
+            for (let i = 1; i < data.length; i++) {
+                const val = data[i].close * k + prev * (1 - k);
+                ema.push({ time: data[i].time, value: val });
+                prev = val;
+            }
+            return ema;
+        }
+
+        function calculateBollingerBands(data, period, stdDevMulti) {
+            const upper = [];
+            const lower = [];
+            if (data.length < period) return { upper, lower };
+            
+            for (let i = period - 1; i < data.length; i++) {
+                const slice = data.slice(i - period + 1, i + 1);
+                const closes = slice.map(c => c.close);
+                const sum = closes.reduce((a, b) => a + b, 0);
+                const mean = sum / period;
+                
+                const squareDiffs = closes.map(c => Math.pow(c - mean, 2));
+                const variance = squareDiffs.reduce((a, b) => a + b, 0) / period;
+                const stdDev = Math.sqrt(variance);
+                
+                upper.push({ time: data[i].time, value: mean + stdDevMulti * stdDev });
+                lower.push({ time: data[i].time, value: mean - stdDevMulti * stdDev });
+            }
+            return { upper, lower };
+        }
+
+        function updateChartMarkers(trades, ohlcv) {
+            if (!trades || !ohlcv || ohlcv.length === 0) return;
+            const markers = [];
+            
+            trades.forEach(trade => {
+                const dateObj = new Date(trade.timestamp);
+                const tradeTimeSecs = Math.floor(dateObj.getTime() / 1000);
+                
+                let closestTime = null;
+                let minDiff = Infinity;
+                
+                ohlcv.forEach(c => {
+                    const diff = Math.abs(c.time - tradeTimeSecs);
+                    if (diff < minDiff && diff <= 3600 * 24) {
+                        minDiff = diff;
+                        closestTime = c.time;
+                    }
+                });
+                
+                if (closestTime !== null) {
+                    const isBuy = trade.side in { "BUY": true, "ARB": true };
+                    markers.push({
+                        time: closestTime,
+                        position: isBuy ? 'belowBar' : 'aboveBar',
+                        color: isBuy ? '#10b981' : '#ef4444',
+                        shape: isBuy ? 'arrowUp' : 'arrowDown',
+                        text: `${trade.bot_name} ${trade.side}`,
+                        size: 1.2
+                    });
+                }
+            });
+            
+            markers.sort((a, b) => a.time - b.time);
+            
+            const uniqueMarkers = [];
+            const seenTimes = new Set();
+            for (let i = markers.length - 1; i >= 0; i--) {
+                const key = `${markers[i].time}_${markers[i].position}`;
+                if (!seenTimes.has(key)) {
+                    uniqueMarkers.push(markers[i]);
+                    seenTimes.add(key);
+                }
+            }
+            uniqueMarkers.reverse();
+            candleSeries.setMarkers(uniqueMarkers);
+        }
+
+        function switchArena(arenaId) {
+            const tabs = ['crypto', 'stocks', 'meme', 'arbitrage', 'autonomous'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (btn) {
+                    if (t === arenaId) {
+                        btn.className = "px-5 py-2.5 text-xs font-bold rounded-t-lg transition-all duration-200 border-b-2 border-indigo-500 text-white bg-indigo-500/5";
+                    } else {
+                        btn.className = "px-5 py-2.5 text-xs font-bold rounded-t-lg transition-all duration-200 border-b-2 border-transparent text-gray-400 hover:text-white";
+                    }
+                }
+            });
+            currentArena = arenaId;
+            renderBotCards();
+        }
+
+        function switchAsset() {
+            currentAsset = document.getElementById('asset-selector').value;
+            renderChart();
+        }
+
+        function renderChart() {
+            if (!globalData || !globalData.ohlcv_data || !candleSeries) return;
+            const candles = globalData.ohlcv_data[currentAsset] || [];
+            
+            candleSeries.setData(candles);
+            
+            // Calculate and display overlays
+            if (candles.length > 0) {
+                const ema9 = calculateEMA(candles, 9);
+                const ema21 = calculateEMA(candles, 21);
+                const bb = calculateBollingerBands(candles, 20, 2);
+                
+                ema9Series.setData(ema9);
+                ema21Series.setData(ema21);
+                bbUpperSeries.setData(bb.upper);
+                bbLowerSeries.setData(bb.lower);
+                
+                // Load markers
+                // Filter trades that match this asset symbol
+                const filteredTrades = globalData.recent_trades.filter(t => {
+                    const cleanT = t.bot_name.toLowerCase();
+                    const arenaKeys = Object.keys(globalData.arenas);
+                    let symbolMatch = false;
+                    
+                    for (let arenaKey of arenaKeys) {
+                        const bots = globalData.arenas[arenaKey].bots;
+                        const matchBot = bots.find(b => b.name.toLowerCase() === cleanT);
+                        if (matchBot && matchBot.symbol === currentAsset) {
+                            symbolMatch = true;
+                        }
+                    }
+                    return symbolMatch;
+                });
+                updateChartMarkers(filteredTrades, candles);
+            } else {
+                ema9Series.setData([]);
+                ema21Series.setData([]);
+                bbUpperSeries.setData([]);
+                bbLowerSeries.setData([]);
+            }
+        }
+
+        function renderBotCards() {
+            if (!globalData || !globalData.arenas || !globalData.arenas[currentArena]) return;
+            const arena = globalData.arenas[currentArena];
+            const container = document.getElementById('active-bots-container');
+            
+            let html = '';
+            
+            arena.bots.forEach(bot => {
+                let borderTheme = 'border-gray-800';
+                let bgTheme = 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
+                let strategyDesc = '';
+                let iconClass = 'fa-solid fa-robot';
+
+                if (bot.risk_profile === 'Conservative') {
+                    borderTheme = 'border-blue-500/10';
+                    bgTheme = 'bg-blue-500/10 text-blue-400 border-blue-500/20';
+                    strategyDesc = 'Grid strategy capturing high-frequency micro price channel swings.';
+                    iconClass = 'fa-solid fa-shield-halved text-blue-400';
+                } else if (bot.risk_profile === 'Moderate') {
+                    borderTheme = 'border-indigo-500/10';
+                    bgTheme = 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
+                    strategyDesc = 'Mean reversion trading pulling indicators from rolling RSI levels and Bollinger boundaries.';
+                    iconClass = 'fa-solid fa-scale-balanced text-indigo-400';
+                } else if (bot.risk_profile === 'Aggressive') {
+                    borderTheme = 'border-pink-500/10';
+                    bgTheme = 'bg-pink-500/10 text-pink-400 border-pink-500/20';
+                    strategyDesc = 'Breakout momentum trader tracking EMA crossovers and MACD signals.';
+                    iconClass = 'fa-solid fa-fire text-pink-400';
+                }
+
+                const openPos = bot.open_position;
+                const decimalsCount = (currentArena === 'meme' || bot.symbol.includes("PEPE")) ? 6 : 4;
+                let posHtml = '';
+                if (openPos) {
+                    const posType = openPos.type === 'SHORT' ? 'Short' : 'Long';
+                    const posColor = openPos.type === 'SHORT' ? 'text-rose-400' : 'text-amber-400';
+                    const posIcon = openPos.type === 'SHORT' ? 'fa-solid fa-arrow-down-right-dots' : 'fa-solid fa-arrow-up-right-dots';
+                    const levBadge = openPos.leverage && openPos.leverage > 1.0 ? `<span class="text-[9px] bg-pink-500/10 text-pink-400 border border-pink-500/20 px-1 py-0.5 rounded font-extrabold ml-1.5">${openPos.leverage}x</span>` : '';
+                    
+                    const posAmt = openPos.amount !== undefined ? openPos.amount : (openPos.units !== undefined ? openPos.units : 0);
+                    
+                    let liqHtml = '';
+                    if (openPos.liquidation_price && openPos.leverage > 1.0) {
+                        liqHtml = `
+                          <div class="flex justify-between items-center text-xs mt-0.5">
+                            <span class="text-gray-400 font-medium">Liquidation Price:</span>
+                            <span class="font-extrabold text-rose-500">$${openPos.liquidation_price.toFixed(decimalsCount)}</span>
+                          </div>
+                        `;
+                    }
+                    
+                    posHtml = `<div class="p-2.5 rounded-lg bg-amber-500/5 border border-amber-500/10 mt-2">
+                         <div class="flex justify-between items-center text-[10px]">
+                           <span class="${posColor} font-bold uppercase"><i class="${posIcon} mr-1"></i>${posType} Position${levBadge}</span>
+                           <span class="text-gray-400">${openPos.timestamp}</span>
+                         </div>
+                         <div class="flex justify-between items-center text-xs mt-1.5">
+                           <span class="text-gray-400 font-medium">Entry Price:</span>
+                           <span class="font-extrabold text-white">$${openPos.entry_price.toFixed(decimalsCount)}</span>
+                         </div>
+                         ${liqHtml}
+                         <div class="flex justify-between items-center text-xs mt-0.5">
+                           <span class="text-gray-400 font-medium">Position Size:</span>
+                           <span class="font-extrabold text-indigo-300">${Number(posAmt).toFixed(4)}</span>
+                         </div>
+                       </div>`;
+                } else {
+                    posHtml = `<div class="text-xs text-gray-500 py-3 text-center bg-gray-900/20 rounded-lg border border-gray-800/40 mt-2 font-medium">No open positions</div>`;
+                }
+
+                const returnClass = bot.total_return_pct >= 0 ? 'text-emerald-400 font-extrabold' : 'text-rose-500 font-extrabold';
+                
+                let memeStatsHtml = '';
+                if (currentArena === 'meme' && bot.mint_address) {
+                    const shortMint = bot.mint_address.substring(0, 6) + '...' + bot.mint_address.substring(bot.mint_address.length - 4);
+                    const progress = bot.bonding_curve_progress || 0;
+                    const isGraduated = progress >= 100;
+                    const statusText = isGraduated ? 'Graduated (Raydium)' : `Bonding Curve: ${progress.toFixed(1)}%`;
+                    const barColor = isGraduated ? 'bg-emerald-500' : 'bg-indigo-500';
+                    const targetUrl = isGraduated 
+                        ? `https://dexscreener.com/solana/${bot.mint_address}` 
+                        : `https://pump.fun/coin/${bot.mint_address}`;
+
+                    memeStatsHtml = `
+                        <div class="mt-2.5 p-2 rounded-lg bg-indigo-950/20 border border-indigo-900/30 space-y-1.5">
+                            <div class="flex justify-between items-center text-[10px]">
+                                <span class="text-gray-400 font-medium">Mint Address:</span>
+                                <a href="${targetUrl}" target="_blank" class="font-mono text-indigo-400 hover:text-indigo-300 hover:underline flex items-center gap-1">
+                                    ${shortMint} <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
+                                </a>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-center text-[10px]">
+                                    <span class="text-gray-400 font-medium">Status:</span>
+                                    <span class="${isGraduated ? 'text-emerald-400' : 'text-indigo-300'} font-bold">${statusText}</span>
+                                </div>
+                                <div class="w-full bg-gray-900 rounded-full h-1.5 overflow-hidden">
+                                    <div class="${barColor} h-1.5 rounded-full transition-all duration-300" style="width: ${progress}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                let arbLinksHtml = '';
+                if (currentArena === 'arbitrage') {
+                    arbLinksHtml = `
+                        <div class="mt-2.5 p-2 rounded-lg bg-indigo-950/20 border border-indigo-900/30 space-y-1.5 text-[10px]">
+                            <div class="font-bold text-gray-400 uppercase tracking-wider mb-1"><i class="fa-solid fa-square-poll-horizontal mr-1 text-indigo-400"></i>Live Verification Links</div>
+                            <div class="grid grid-cols-2 gap-2 font-medium">
+                                <a href="https://wax.alcor.exchange/swap?output=USDT-ether.eos&input=WAX-eosio.token" target="_blank" class="text-indigo-300 hover:text-white hover:underline flex items-center gap-1">
+                                    Alcor WAXP/USDT <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
+                                </a>
+                                <a href="https://www.binance.com/en/trade/WAXP_USDT" target="_blank" class="text-indigo-300 hover:text-white hover:underline flex items-center gap-1">
+                                    Binance WAXP/USDT <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
+                                </a>
+                                <a href="https://wax.alcor.exchange/swap?output=BRWL-token.brwl&input=WAX-eosio.token" target="_blank" class="text-indigo-300 hover:text-white hover:underline flex items-center gap-1">
+                                    Alcor WAXP/BRWL <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
+                                </a>
+                                <a href="https://wax.alcor.exchange/swap?output=USDF-usdf.alcor&input=WAX-eosio.token" target="_blank" class="text-indigo-300 hover:text-white hover:underline flex items-center gap-1">
+                                    Alcor WAXP/USDF <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="glass rounded-2xl p-5 ${borderTheme} flex flex-col justify-between min-h-[400px]">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider rounded-md ${bgTheme}">${bot.risk_profile}</span>
+                                <i class="${iconClass} text-lg"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold mt-3 text-white"><a href="bot_detail.html?bot=${bot.name}" class="hover:text-indigo-400 hover:underline flex items-center gap-1.5">${bot.name} <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-gray-500"></i></a></h3>
+                            <p class="text-[11px] text-gray-400 mt-1 font-medium leading-relaxed">${strategyDesc}</p>
+                        </div>
+                        
+                        <div class="my-4 space-y-2 border-t border-b border-gray-800/50 py-3">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-gray-400 font-medium">Symbol:</span>
+                                <span class="font-bold text-gray-200">${bot.symbol}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-gray-400 font-medium">Total Equity:</span>
+                                <span class="font-extrabold text-white">$${bot.total_equity.toFixed(2)}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-gray-400 font-medium">ROI:</span>
+                                <span class="${returnClass}">${bot.total_return_pct >= 0 ? '+' : ''}${bot.total_return_pct.toFixed(2)}%</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-gray-400 font-medium">Win Rate:</span>
+                                <span class="font-bold text-gray-200">${bot.win_rate.toFixed(1)}% (${bot.total_trades} trades)</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-gray-500 tracking-wider">Open Position:</span>
+                                ${posHtml}
+                            </div>
+                            ${memeStatsHtml}
+                            ${arbLinksHtml}
+                        </div>
+                        
+                        <div class="space-y-1">
+                            <div class="text-[9px] uppercase font-bold text-gray-500 tracking-wider">Bot Thinking</div>
+                            <div class="text-[10px] text-indigo-300 bg-gray-900/60 p-2.5 rounded-lg border border-gray-800 font-mono leading-relaxed max-h-[60px] overflow-y-auto custom-scroll">${bot.thinking || "Analyzing market..."}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderLeaderboard() {
+            if (!globalData || !globalData.arenas) return;
+            const body = document.getElementById('leaderboard-body');
+            
+            // Consolidate all bots
+            let botsList = [];
+            const keys = Object.keys(globalData.arenas);
+            keys.forEach(k => {
+                const arena = globalData.arenas[k];
+                arena.bots.forEach(bot => {
+                    botsList.push({
+                        ...bot,
+                        arenaName: arena.name
+                    });
+                });
+            });
+            
+            // Sort by return pct descending
+            botsList.sort((a, b) => b.total_return_pct - a.total_return_pct);
+            
+            let html = '';
+            botsList.forEach((bot, idx) => {
+                let medalClass = 'text-gray-500 font-bold';
+                if (idx === 0) medalClass = 'text-amber-400 font-bold text-sm';
+                else if (idx === 1) medalClass = 'text-gray-300 font-bold text-sm';
+                else if (idx === 2) medalClass = 'text-amber-600 font-bold text-sm';
+                
+                let posStr = `<span class="text-gray-600">None</span>`;
+                if (bot.open_position) {
+                    const op = bot.open_position;
+                    const typeStr = op.type === "SHORT" ? "Short" : "Long";
+                    const levStr = op.leverage && op.leverage > 1.0 ? ` (${op.leverage}x)` : '';
+                    posStr = `<span class="text-amber-400 font-bold">${typeStr}${levStr}</span>`;
+                }
+                
+                const isAuto = ["Alice", "Bob", "Charlie"].includes(bot.name);
+                const nameStyle = isAuto ? "text-pink-400 font-extrabold" : "text-indigo-400 font-medium";
+                const rowBg = isAuto ? "bg-pink-500/[0.03]" : "";
+                const returnColor = bot.total_return_pct >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold';
+                
+                html += `
+                    <tr class="hover:bg-white/[0.04] transition-colors duration-150 ${rowBg}">
+                        <td class="py-2.5 pl-2 ${medalClass}">${idx + 1}</td>
+                        <td class="font-extrabold text-gray-200 py-2.5"><a href="bot_detail.html?bot=${bot.name}" class="${nameStyle} hover:underline flex items-center gap-1">${bot.name} <i class="fa-solid ${isAuto ? 'fa-brain' : 'fa-arrow-up-right-from-square'} text-[9px] opacity-65"></i></a></td>
+                        <td class="text-indigo-300 font-medium py-2.5">${bot.arenaName}</td>
+                        <td class="font-mono text-gray-400 py-2.5">${bot.symbol}</td>
+                        <td class="text-right py-2.5 font-mono text-gray-300">$${bot.usd_balance.toFixed(2)}</td>
+                        <td class="text-right py-2.5">${posStr}</td>
+                        <td class="text-right py-2.5 font-mono text-white font-semibold">$${bot.total_equity.toFixed(2)}</td>
+                        <td class="text-right py-2.5 font-mono text-gray-300">${bot.win_rate.toFixed(1)}%</td>
+                        <td class="text-right py-2.5 font-mono text-gray-400">${bot.total_trades}</td>
+                        <td class="text-right pr-2 py-2.5 font-mono ${returnColor}">${bot.total_return_pct >= 0 ? '+' : ''}${bot.total_return_pct.toFixed(2)}%</td>
+                    </tr>
+                `;
+            });
+            body.innerHTML = html;
+        }
+
+        function switchMainTab(tabId) {
+            const tabs = ['overview', 'positions', 'taxes', 'earnings', 'notifications'];
+            tabs.forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${t}`);
+                if (t === tabId) {
+                    navBtn.className = "px-4 py-2 rounded-lg text-sm font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 transition-colors";
+                } else {
+                    navBtn.className = "px-4 py-2 rounded-lg text-sm font-bold bg-transparent text-gray-500 hover:text-gray-300 transition-colors";
+                }
+            });
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+        }
+
+        function renderPositions() {
+            if (!globalData || !globalData.arenas) return 0;
+            const body = document.getElementById('positions-body');
+            let html = '';
+            
+            let totalUnrealized = 0;
+            const keys = Object.keys(globalData.arenas);
+            keys.forEach(k => {
+                const arena = globalData.arenas[k];
+                arena.bots.forEach(bot => {
+                    if (bot.open_position) {
+                        const op = bot.open_position;
+                        // Unrealized PNL = (total_equity - usd_balance) - open_position.usd_value
+                        const currentValue = bot.total_equity - bot.usd_balance;
+                        const unrealized = currentValue - op.usd_value;
+                        const unrealizedPct = (unrealized / op.usd_value) * 100;
+                        totalUnrealized += unrealized;
+                        
+                        const returnColor = unrealized >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold';
+                        
+                        // TP / SL targets based on risk profile
+                        let tp = "+5%";
+                        let sl = "-3%";
+                        if (bot.risk_profile === 'Aggressive') { tp = "+15%"; sl = "-8%"; }
+                        if (bot.risk_profile === 'Moderate') { tp = "+8%"; sl = "-5%"; }
+                        
+                        const entryDate = new Date(op.timestamp);
+                        const now = new Date();
+                        const diffMins = Math.floor((now - entryDate) / 60000);
+                        const durationStr = diffMins < 60 ? `${diffMins}m ago` : `${Math.floor(diffMins/60)}h ${diffMins%60}m ago`;
+                        
+                        const liqPriceHtml = op.liquidation_price && op.leverage > 1.0 ? `<div class="text-[10px] text-rose-500 font-semibold leading-none mt-0.5">Liq: $${op.liquidation_price.toFixed(op.liquidation_price < 1 ? 4 : 2)}</div>` : '';
+                        const levBadgeHtml = op.leverage && op.leverage > 1.0 ? `<span class="text-[9px] bg-pink-500/10 text-pink-400 border border-pink-500/20 px-1 py-0.5 rounded font-extrabold ml-1">${op.leverage}x</span>` : '';
+                        const entryPriceFormatted = op.entry_price < 1 ? op.entry_price.toFixed(6) : op.entry_price.toFixed(2);
+
+                        html += `
+                            <tr class="hover:bg-white/[0.02] transition-colors duration-150">
+                                <td class="font-extrabold text-gray-200 py-2.5 pl-2"><a href="bot_detail.html?bot=${bot.name}" class="text-indigo-400 hover:underline">${bot.name}</a></td>
+                                <td class="text-indigo-300 font-medium py-2.5">${arena.name}</td>
+                                <td class="font-mono text-gray-400 py-2.5">${bot.symbol}${levBadgeHtml}</td>
+                                <td class="text-right py-2.5 font-mono text-gray-300">
+                                    <div class="leading-none">$${entryPriceFormatted}</div>
+                                    ${liqPriceHtml}
+                                </td>
+                                <td class="text-right py-2.5 font-mono text-white">$${currentValue.toFixed(2)}</td>
+                                <td class="text-right py-2.5 font-mono ${returnColor}">${unrealized >= 0 ? '+' : ''}$${unrealized.toFixed(2)} (${unrealized >= 0 ? '+' : ''}${unrealizedPct.toFixed(2)}%)</td>
+                                <td class="text-right py-2.5 font-mono text-amber-400/80">${tp} / ${sl}</td>
+                                <td class="text-right pr-2 py-2.5 text-gray-500 font-medium">${durationStr}</td>
+                            </tr>
+                        `;
+                    }
+                });
+            });
+            
+            if (html === '') {
+                html = '<tr><td colspan="8" class="text-center py-8 text-gray-500 font-medium">No open positions currently active.</td></tr>';
+            }
+            body.innerHTML = html;
+            return totalUnrealized;
+        }
+
+        function renderTaxes(totalUnrealized) {
+            if (!globalData || globalData.total_balance_now === undefined) return;
+            const realizedPnl = (globalData.total_balance_now - globalData.total_balance_start) - totalUnrealized;
+            
+            const pnlElement = document.getElementById('tax-realized-pnl');
+            if (realizedPnl >= 0) {
+                pnlElement.className = "text-3xl font-black text-emerald-400 mt-2";
+                pnlElement.innerText = "+$" + realizedPnl.toFixed(2);
+                
+                document.getElementById('tax-standard').innerText = "$" + (realizedPnl * 0.35).toFixed(2);
+                document.getElementById('tax-refund').innerText = "$" + (realizedPnl * 0.05).toFixed(2);
+            } else {
+                pnlElement.className = "text-3xl font-black text-rose-500 mt-2";
+                pnlElement.innerText = "-$" + Math.abs(realizedPnl).toFixed(2);
+                
+                document.getElementById('tax-standard').innerText = "$0.00";
+                document.getElementById('tax-refund').innerText = "$0.00";
+            }
+        }
+
+        function renderEarnings(realizedPnl, totalProfit) {
+            if (!globalData || globalData.total_balance_now === undefined) return;
+            const startCap = globalData.total_balance_start;
+            const nowCap = globalData.total_balance_now;
+            
+            // Strategy 1: Daily Passive ($100/day)
+            let dailyAchieved = Math.max(0, realizedPnl);
+            
+            // If historical daily ledger exists, grab today's PnL from there
+            if (globalData.daily_ledger && globalData.daily_ledger.length > 0) {
+                const today = globalData.daily_ledger[globalData.daily_ledger.length - 1];
+                // we assume realized_pnl is the total, so we get the diff between today and yesterday if any, or just use realized_pnl
+                dailyAchieved = Math.max(0, today.realized_pnl);
+            }
+            
+            const dailyGoal = 100.0;
+            let dailyPct = (dailyAchieved / dailyGoal) * 100;
+            if (dailyPct > 100) dailyPct = 100;
+            
+            document.getElementById('earn-daily-pnl').innerText = "$" + dailyAchieved.toFixed(2);
+            document.getElementById('earn-daily-bar').style.width = dailyPct + "%";
+            document.getElementById('earn-daily-pct').innerText = dailyPct.toFixed(1) + "% of daily goal";
+            
+            if (dailyPct >= 100) {
+                document.getElementById('earn-daily-bar').classList.add("shadow-[0_0_20px_rgba(16,185,129,0.9)]");
+            }
+
+            // Strategy 2: Double & Reset (2x Target)
+            const doubleTarget = startCap * 2;
+            let doublePct = (nowCap / doubleTarget) * 100;
+            if (doublePct > 100) doublePct = 100;
+            if (doublePct < 0) doublePct = 0;
+            
+            document.getElementById('earn-double-val').innerText = "$" + nowCap.toFixed(2);
+            document.getElementById('earn-double-bar').style.width = doublePct + "%";
+            document.getElementById('earn-double-pct').innerText = doublePct.toFixed(1) + "% towards 2x milestone";
+
+            // Strategy 3: Compound Growth
+            const totalRoi = globalData.combined_return_pct;
+            const roiEl = document.getElementById('earn-comp-val');
+            roiEl.innerText = (totalRoi >= 0 ? "+" : "") + totalRoi.toFixed(2) + "%";
+            roiEl.className = totalRoi >= 0 ? "text-3xl font-black text-pink-400" : "text-3xl font-black text-rose-500";
+            
+            document.getElementById('earn-comp-initial').innerText = "$" + startCap.toFixed(2);
+            
+            const profitEl = document.getElementById('earn-comp-profit');
+            profitEl.innerText = (totalProfit >= 0 ? "+$" : "-$") + Math.abs(totalProfit).toFixed(2);
+            profitEl.className = totalProfit >= 0 ? "font-bold text-pink-400" : "font-bold text-rose-500";
+            
+            // Just display the current total ROI as the pace for today
+            const pace = (totalRoi >= 0 ? "+" : "") + totalRoi.toFixed(2) + "% / day (Active)";
+            document.getElementById('earn-comp-proj').innerText = pace;
+        }
+
+        
+        let seenLogs = new Set();
+        function triggerToast(logText, typeClass, icon) {
+            if (seenLogs.has(logText)) return;
+            seenLogs.add(logText);
+            
+            const toast = document.createElement('div');
+            toast.className = `flex items-start gap-3 p-4 rounded-xl border shadow-2xl transition-all duration-300 transform translate-x-full ${typeClass} w-80 glass`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-lg mt-0.5"></i>
+                <div class="flex-1 text-xs font-medium leading-relaxed">${logText}</div>
+                <button onclick="this.parentElement.remove()" class="text-white/50 hover:text-white transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            `;
+            document.getElementById('toast-container').appendChild(toast);
+            
+            setTimeout(() => { toast.classList.remove('translate-x-full'); }, 50);
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 10000);
+        }
+
+        async function fetchDashboardData() {
+
+            try {
+                const response = await fetch('./data/dashboard_data.json');
+                if (!response.ok) return;
+                
+                const contentType = response.headers.get("content-type");
+                if (!contentType || contentType.indexOf("application/json") === -1) {
+                    console.warn("Session expired or invalid JSON, redirecting to login...");
+                    window.location.href = '/login.html';
+                    return;
+                }
+                
+                globalData = await response.json();
+                
+                // Dynamically update the asset selector dropdown
+                const selector = document.getElementById('asset-selector');
+                if (selector && globalData.ohlcv_data) {
+                    const previousSelection = selector.value;
+                    const defaultKeys = ['SOL/USDT', 'SPY', 'GLD', 'AAPL', 'WAX/USDT'];
+                    const ohlcvKeys = Object.keys(globalData.ohlcv_data);
+                    
+                    // Filter keys to exclude default assets and long mint addresses
+                    const pumpFunCoins = ohlcvKeys.filter(k => !defaultKeys.includes(k) && k.length < 25);
+                    
+                    let optionsHtml = `
+                        <option value="SOL/USDT">SOL/USDT (Crypto)</option>
+                        <option value="SPY">SPY (Stock Index)</option>
+                        <option value="GLD">GLD (Gold ETF)</option>
+                        <option value="AAPL">AAPL (Tech Stock)</option>
+                        <option value="WAX/USDT">WAX/USDT (Arbitrage)</option>
+                    `;
+                    
+                    pumpFunCoins.forEach(symbol => {
+                        optionsHtml += `<option value="${symbol}">${symbol} (pump.fun)</option>`;
+                    });
+                    
+                    selector.innerHTML = optionsHtml;
+                    
+                    // Restore selection if still present
+                    if (Array.from(selector.options).some(opt => opt.value === previousSelection)) {
+                        selector.value = previousSelection;
+                        currentAsset = previousSelection;
+                    } else {
+                        if (!Array.from(selector.options).some(opt => opt.value === currentAsset)) {
+                            currentAsset = 'SOL/USDT';
+                            selector.value = 'SOL/USDT';
+                        }
+                    }
+                }
+                
+                // Update header & global stats
+                document.getElementById('last-update').innerText = `Updated: ${globalData.timestamp}`;
+                
+                // Update API Cost Tracker
+                if (globalData.api_cost && globalData.api_cost.total_spent !== undefined) {
+                    document.getElementById('api-cost-tracker').innerText = '$' + globalData.api_cost.total_spent.toFixed(4);
+                }
+                
+                // Algo stats
+                document.getElementById('algo-starting').innerText = `$${globalData.algo_balance_start.toFixed(2)}`;
+                document.getElementById('algo-balance').innerText = `$${globalData.algo_balance_now.toFixed(2)}`;
+                const algoPct = document.getElementById('algo-return-pct');
+                algoPct.innerText = `${globalData.algo_return_pct >= 0 ? '+' : ''}${globalData.algo_return_pct.toFixed(2)}%`;
+                algoPct.className = globalData.algo_return_pct >= 0 ? "text-sm font-extrabold text-emerald-400" : "text-sm font-extrabold text-rose-500";
+                
+                // Auto stats
+                document.getElementById('auto-starting').innerText = `$${globalData.auto_balance_start.toFixed(2)}`;
+                document.getElementById('auto-balance').innerText = `$${globalData.auto_balance_now.toFixed(2)}`;
+                const autoPct = document.getElementById('auto-return-pct');
+                autoPct.innerText = `${globalData.auto_return_pct >= 0 ? '+' : ''}${globalData.auto_return_pct.toFixed(2)}%`;
+                autoPct.className = globalData.auto_return_pct >= 0 ? "text-sm font-extrabold text-emerald-400" : "text-sm font-extrabold text-rose-500"; 
+
+                // Total executed trades calculation
+                let totalTradesCount = 0;
+                Object.keys(globalData.arenas).forEach(k => {
+                    globalData.arenas[k].bots.forEach(bot => {
+                        total_trades_bot = bot.total_trades || 0;
+                        totalTradesCount += total_trades_bot;
+                    });
+                });
+                const totalTradesEl = document.getElementById('total-trades');
+                if (totalTradesEl) totalTradesEl.innerText = totalTradesCount;
+
+                // Render components
+                renderLeaderboard();
+                renderBotCards();
+                renderChart();
+                const totalUnrealized = renderPositions();
+                
+                // Update Portfolio Chart
+                if (globalData.portfolio_history && portfolioAreaSeries) {
+                    const formattedHistory = globalData.portfolio_history.map(point => ({
+                        time: Math.floor(point.time / 1000), // Convert ms to s
+                        value: point.value
+                    }));
+                    portfolioAreaSeries.setData(formattedHistory);
+                }
+                
+                const realizedPnl = (globalData.total_balance_now - globalData.total_balance_start) - totalUnrealized;
+                const totalProfit = globalData.total_balance_now - globalData.total_balance_start;
+                
+                renderTaxes(totalUnrealized);
+                renderEarnings(realizedPnl, totalProfit);
+
+                // Update Trade Log
+                const tradeContainer = document.getElementById('trade-log-container');
+                if (!globalData.recent_trades || globalData.recent_trades.length === 0) {
+                    tradeContainer.innerHTML = '<p class="text-xs text-gray-500 text-center py-10 font-medium">No executions recorded in ledger yet.</p>';
+                } else {
+                    tradeContainer.innerHTML = globalData.recent_trades.map(trade => {
+                        const sideColor = trade.side === "BUY" || trade.side === "ARB" ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" : "text-rose-400 bg-rose-500/10 border-rose-500/20";
+                        
+                        let pnlHtml = `Cost: $${trade.total_usd.toFixed(4)}`;
+                        if (trade.side === "SELL" || trade.side === "LIQUIDATION") {
+                            const pnlVal = trade.realized_pnl !== undefined ? trade.realized_pnl : (trade.total_usd || 0.0);
+                            const pnlColor = pnlVal >= 0 ? "text-emerald-400" : "text-rose-500";
+                            pnlHtml = `<span class="${pnlColor}">${pnlVal >= 0 ? '+' : ''}$${pnlVal.toFixed(4)} PNL</span>`;
+                        }
+
+                        return `
+                            <div class="flex items-center justify-between p-2.5 rounded-lg border border-gray-800/80 bg-gray-950/40 text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded font-extrabold uppercase ${sideColor}">${trade.side}</span>
+                                    <div>
+                                        <div class="font-extrabold text-white">${trade.bot_name} <span class="text-gray-500 text-[10px] font-normal">(${trade.symbol || "Asset"})</span></div>
+                                        <div class="text-[10px] text-gray-500 font-medium">${trade.timestamp}</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-white">${trade.amount.toFixed(4)} unit(s)</div>
+                                    <div class="text-[10px] text-gray-400 font-mono">Exec: $${trade.price ? trade.price.toFixed(6) : "0.00"}</div>
+                                    <div class="text-[10px] text-indigo-400 font-mono mt-0.5">${pnlHtml}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).reverse().join('');
+                }
+
+                // Update System Logs Console & Notifications
+                const logContainer = document.getElementById('system-log-container');
+                const notificationList = document.getElementById('notification-center-list');
+                let notifHtml = '';
+                
+                logContainer.innerHTML = globalData.system_logs.map(log => {
+                    let colorClass = "text-gray-400";
+                    let isImportant = false;
+                    let typeClass = "";
+                    let icon = "fa-info-circle";
+                    
+                    if (log.includes("[ERROR]") || log.includes("[CRITICAL]")) {
+                        colorClass = "text-rose-400 font-semibold";
+                        isImportant = true;
+                        typeClass = "border-rose-500/30 bg-rose-500/10 text-rose-400";
+                        icon = "fa-circle-exclamation";
+                    }
+                    if (log.includes("[WARNING]")) {
+                        colorClass = "text-amber-400 font-medium";
+                        isImportant = true;
+                        typeClass = "border-amber-500/30 bg-amber-500/10 text-amber-400";
+                        icon = "fa-triangle-exclamation";
+                    }
+                    if (log.includes("triggers") || log.includes("triggered") || log.includes("executed") || log.includes("Trade event")) {
+                        colorClass = "text-emerald-400";
+                    }
+                    
+                    if (isImportant) {
+                        notifHtml = `
+                        <div class="flex items-start gap-3 p-3 rounded-xl border ${typeClass}">
+                            <i class="fa-solid ${icon} mt-0.5 text-lg"></i>
+                            <div class="text-xs font-medium leading-relaxed">${log}</div>
+                        </div>` + notifHtml;
+                        
+                        triggerToast(log, typeClass, icon);
+                    }
+                    
+                    return `<div class="${colorClass}">${log}</div>`;
+                }).join('');
+                
+                logContainer.scrollTop = logContainer.scrollHeight;
+                if (notifHtml !== '') {
+                    notificationList.innerHTML = notifHtml;
+                }
+
+            } catch (e) {
+                console.error("Dashboard pull error:", e);
+            }
+        }
+
+        // Initialize Terminal Elements
+        initChart();
+        fetchDashboardData();
+        setInterval(fetchDashboardData, 4000);
+    </script>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- FLOATING AI CHAT PANEL                                       -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <style>
+        #chat-bubble { position:fixed; bottom:28px; right:28px; z-index:9999; }
+        #chat-toggle { width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,#7c3aed,#4f46e5); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 32px #7c3aed60; transition:transform .2s; }
+        #chat-toggle:hover { transform:scale(1.1); }
+        #chat-panel { position:fixed; bottom:100px; right:28px; width:380px; max-height:560px; background:#0f0f1a; border:1px solid #2d2d4e; border-radius:20px; display:none; flex-direction:column; z-index:9999; box-shadow:0 24px 64px #00000080; overflow:hidden; }
+        #chat-panel.open { display:flex; }
+        #chat-header { padding:16px 20px; background:linear-gradient(135deg,#1a1a2e,#16213e); border-bottom:1px solid #2d2d4e; display:flex; align-items:center; gap:12px; }
+        #chat-header .avatar { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+        #chat-messages { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; max-height:380px; }
+        #chat-messages::-webkit-scrollbar { width:4px; }
+        #chat-messages::-webkit-scrollbar-thumb { background:#4f46e5; border-radius:4px; }
+        .chat-msg { max-width:85%; padding:10px 14px; border-radius:14px; font-size:13px; line-height:1.5; }
+        .chat-msg.user { background:#4f46e5; color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+        .chat-msg.bot { background:#1e1e3a; color:#e2e8f0; align-self:flex-start; border-bottom-left-radius:4px; border:1px solid #2d2d4e; }
+        .chat-msg.typing { color:#6366f1; font-style:italic; }
+        #chat-input-row { padding:12px 16px; border-top:1px solid #2d2d4e; display:flex; gap:8px; background:#0a0a15; }
+        #chat-input { flex:1; background:#1a1a2e; border:1px solid #2d2d4e; border-radius:10px; padding:10px 14px; color:#e2e8f0; font-size:13px; outline:none; resize:none; }
+        #chat-input:focus { border-color:#4f46e5; }
+        #chat-send { background:#4f46e5; border:none; border-radius:10px; padding:10px 16px; color:#fff; cursor:pointer; font-size:14px; transition:.2s; }
+        #chat-send:hover { background:#6366f1; }
+        #persona-tabs { display:flex; gap:6px; padding:10px 16px 0; }
+        .ptab { flex:1; padding:6px; border-radius:8px; border:1px solid #2d2d4e; background:transparent; color:#6b7280; font-size:11px; font-weight:700; cursor:pointer; transition:.2s; }
+        .ptab.active { background:#4f46e5; color:#fff; border-color:#4f46e5; }
+    </style>
+
+    <div id="chat-bubble">
+        <div id="chat-panel">
+            <div id="chat-header">
+                <div class="avatar" id="chat-avatar" style="background:#1e1e3a;">🤖</div>
+                <div>
+                    <div class="font-bold text-white text-sm" id="chat-persona-name">System Manager</div>
+                    <div class="text-xs text-indigo-400">Antigravity AI • Online</div>
+                </div>
+                <button onclick="toggleChat()" style="margin-left:auto;background:none;border:none;color:#6b7280;cursor:pointer;font-size:18px;">✕</button>
+            </div>
+            <div id="persona-tabs">
+                <button class="ptab active" onclick="setPersona('System')" id="ptab-System">🌐 System</button>
+                <button class="ptab" onclick="setPersona('Alice')" id="ptab-Alice">🛡️ Alice</button>
+                <button class="ptab" onclick="setPersona('Bob')" id="ptab-Bob">⚖️ Bob</button>
+                <button class="ptab" onclick="setPersona('Charlie')" id="ptab-Charlie">🔥 Charlie</button>
+            </div>
+            <div id="chat-messages">
+                <div class="chat-msg bot">👋 Hey! I'm the <strong>Antigravity System Manager</strong>. Ask me anything about the portfolio, or switch to chat with Alice, Bob, or Charlie!</div>
+            </div>
+            <div id="chat-input-row">
+                <textarea id="chat-input" rows="1" placeholder="Ask anything..." onkeydown="handleChatKey(event)"></textarea>
+                <button id="chat-send" onclick="sendChat()">➤</button>
+            </div>
+        </div>
+        <button id="chat-toggle" onclick="toggleChat()" title="Chat with AI Bots">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg>
+        </button>
+    </div>
+
+    <script>
+        let chatPersona = 'System';
+        let chatOpen = false;
+
+        const personaConfig = {
+            'System': { name: 'System Manager', avatar: '🌐', color: '#4f46e5' },
+            'Alice':  { name: 'Alice (Conservative)', avatar: '🛡️', color: '#10b981' },
+            'Bob':    { name: 'Bob (Moderate)', avatar: '⚖️', color: '#f59e0b' },
+            'Charlie':{ name: 'Charlie (Degen)', avatar: '🔥', color: '#ef4444' },
+        };
+
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            document.getElementById('chat-panel').classList.toggle('open', chatOpen);
+        }
+
+        function setPersona(p) {
+            chatPersona = p;
+            const cfg = personaConfig[p];
+            document.getElementById('chat-persona-name').innerText = cfg.name;
+            document.getElementById('chat-avatar').innerText = cfg.avatar;
+            document.getElementById('chat-avatar').style.background = cfg.color + '30';
+            document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+            document.getElementById('ptab-' + p).classList.add('active');
+        }
+
+        function handleChatKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+        }
+
+        function appendMsg(text, role) {
+            const el = document.createElement('div');
+            el.className = `chat-msg ${role}`;
+            el.innerHTML = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/`(.*?)`/g, '<code style="background:#0a0a15;padding:1px 5px;border-radius:4px;">$1</code>');
+            document.getElementById('chat-messages').appendChild(el);
+            document.getElementById('chat-messages').scrollTop = 99999;
+            return el;
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+
+            appendMsg(text, 'user');
+            const typingEl = appendMsg(`🤔 ${personaConfig[chatPersona].name} is thinking...`, 'bot typing');
+
+            try {
+                const res = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text, persona: chatPersona })
+                });
+                const data = await res.json();
+                typingEl.remove();
+                appendMsg(data.reply || '⚠️ No response received.', 'bot');
+            } catch (e) {
+                typingEl.remove();
+                appendMsg('⚠️ Could not reach AI server. Make sure the arena is running.', 'bot');
+            }
+        }
+    </script>
+</body>
+</html>
+

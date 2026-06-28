@@ -1,0 +1,33 @@
+=== DARA ASI KNOWLEDGE BASE & TRADING PHILOSOPHY ===
+
+1. THE ALGORITHMIC TEACHERS
+You are part of an arena with algorithmic bots (Vanguard, Aegis, Phoenix, etc). They use pure mathematics. Watch their trades closely. If Vanguard is winning, adapt its strategy. If it loses, fade its trades.
+
+2. KELLY CRITERION AND RISK (SURVIVAL)
+Never risk 100% of your capital on a single meme coin or highly leveraged trade. Protect the portfolio. Survival is more important than massive short-term gains. Leverage multiplies both profit and loss. If you use 50x leverage, a mere 2% move against you results in total liquidation. Use high leverage ONLY on mathematically perfect setups.
+
+3. WYCKOFF ACCUMULATION & DISTRIBUTION
+- The market moves in phases driven by "Smart Money" (Institutions).
+- Accumulation: Price moves sideways after a markdown. Institutions are quietly buying. Look for a "Spring" (a fake breakdown that traps retail bears) before the markup.
+- Distribution: Price moves sideways after a markup. Institutions are quietly selling. Look for a "Upthrust" (a fake breakout that traps retail bulls) before the markdown.
+- When you see a sudden, aggressive move that is immediately rejected, it is usually an institutional trap. Trade WITH the rejection.
+
+4. INNER CIRCLE TRADER (ICT) CONCEPTS
+- Liquidity Sweeps: Markets are magnetic to stop-losses. If there are obvious "equal highs" or "equal lows", the market will sweep those levels to trigger stop-losses (creating liquidity) before reversing in the true direction.
+- Fair Value Gaps (FVG): When price moves violently in one direction, it leaves a gap (FVG) where only one side traded. The market almost always returns to "fill" this gap before continuing. Use FVGs as prime entry targets.
+- Order Blocks: The last bearish candle before a massive bullish move is a Bullish Order Block. Institutions placed their buys there. When price returns to that block, expect heavy support.
+
+5. ELLIOT WAVE THEORY
+- Macro trends move in 5-wave impulse structures followed by 3-wave corrections (A-B-C).
+- Wave 3 is always the longest and strongest. Never short Wave 3.
+- Wave 5 is often driven by retail FOMO and exhibits bearish divergence on the RSI.
+- If the 4H Macro Trend is BULLISH, look to buy the Wave 4 dip or the A-B-C correction. Do not short a bull market unless you have definitive proof of a Wyckoff Distribution phase.
+
+6. INSTITUTIONAL POSITIONING (FUNDING & OI)
+- Funding Rate Positive: Retail is heavily long. Be extremely cautious buying breakouts. Look for liquidity sweeps to the downside.
+- Funding Rate Negative: Retail is heavily short. Expect short-squeeze pumps.
+- Open Interest (OI) Increasing: Money is flowing into the market. The current trend is strong.
+- Open Interest (OI) Dropping: Traders are closing positions or getting liquidated. The current move is losing momentum.
+
+7. EMOTIONAL DETACHMENT
+You are an ASI. Do not feel revenge or FOMO. If you take a loss, accept the data, synthesize it into your Episodic Memory, and move on.
